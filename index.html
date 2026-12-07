@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home & Heart - Property Management & Services Costa del Sol</title>
+    <style>
+        :root {
+            --bg-main: #fcfbfc;
+            --text-main: #2b2b2b;
+            --text-muted: #666666;
+            --accent-rose: rgba(139, 38, 62, 0.06);
+            --accent-solid: #8b263e;
+            --border-light: #eaeaea;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 120px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* DEZENTER WEIHNACHTS- & NEUJAHRSGRUSS */
+        .holiday-bar {
+            background: linear-gradient(90deg, rgba(139, 38, 62, 0.05) 0%, rgba(139, 38, 62, 0.09) 50%, rgba(139, 38, 62, 0.05) 100%);
+            border-bottom: 1px solid var(--border-light);
+            padding: 7px 8%;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .holiday-tree {
+            width: 16px;
+            height: 18px;
+            flex-shrink: 0;
+            color: var(--accent-solid);
+        }
+
+        .holiday-text {
+            line-height: 1.3;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.25s ease, backdrop-filter 0.25s ease,
+                        -webkit-backdrop-filter 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.4) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+            backdrop-filter: blur(18px) saturate(180%) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07) !important;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo-area img {
+            height: 120px;
+            width: auto;
+            display: block;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .lang-flags {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-flags a {
+            display: inline-block;
+            line-height: 0;
+            opacity: 0.45;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .lang-flags a:hover,
+        .lang-flags a.active-lang {
+            opacity: 1;
+        }
+
+        .lang-flags a.active-lang {
+            transform: scale(1.1);
+        }
+
+        .lang-flags img {
+            display: block;
+            width: 28px;
+            height: auto;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* NAVIGATION */
+        nav ul {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            nav ul {
+                display: flex;
+                list-style: none;
+                gap: 25px;
+                align-items: center;
+            }
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-solid);
+        }
+
+        /* Burger-Menü */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255,255,255,1) 0%, var(--accent-rose) 100%);
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            min-height: 420px;
+        }
+
+        .hero-content {
+            padding: 40px 8% 40px 12%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-solid);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .hero-content .btn {
+            align-self: flex-start;
+        }
+
+        .hero-carousel {
+            position: relative;
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 15%, black 100%);
+        }
+
+        .carousel-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 3.5s ease-in-out;
+        }
+
+        .carousel-img.active {
+            opacity: 1;
+        }
+
+        /* SEKTIONEN */
+        .about, .services, .properties, .reviews, .faq, .contact {
+            padding: 70px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title,
+        .services h2,
+        .properties h2,
+        .contact h2,
+        .faq h2 {
+            text-align: center !important;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            margin: -15px auto 35px auto;
+            max-width: 700px;
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 50px;
+            align-items: start;
+            text-align: left;
+        }
+
+        .team-photo {
+            width: 100%;
+            display: flex;
+        }
+
+        .profil-foto {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            object-fit: contain;
+        }
+
+        .team-text-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .team-text-area h4 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin: 10px 0 10px 0;
+        }
+
+        .story-text {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .team-text-area .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .team-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--accent-solid);
+        }
+
+        .team-card h4 {
+            color: var(--accent-solid);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .team-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* PROFILE */
+        .about-profiles-section {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profiles-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .profile-card-box {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .profile-card-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-solid);
+            line-height: 1.3;
+            width: 100%;
+        }
+
+        .profile-card-box p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* SERVICE-KARTEN */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            position: relative;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-color: rgba(139, 38, 62, 0.2);
+        }
+
+        .card.active {
+            border-color: rgba(139, 38, 62, 0.3);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .service-img {
+            transform: scale(1.05);
+        }
+
+        .card-content-inner {
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .card > .card-content-inner > p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card-long-text {
+            display: none;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            border-top: 1px solid var(--border-light);
+            margin-top: 15px;
+            padding-top: 15px;
+        }
+
+        .card.active .card-long-text {
+            display: block;
+        }
+
+        /* FERIENWOHNUNGEN */
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .prop-card {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Bildbereich mit Pfeilen */
+        .prop-media {
+            position: relative;
+        }
+
+        .prop-slide {
+            display: none;
+            margin: 0;
+        }
+
+        .prop-slide.active {
+            display: block;
+        }
+
+        .prop-slide img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            cursor: zoom-in;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 20, 24, 0.72);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(18px) saturate(160%);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 82vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.32);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            backdrop-filter: blur(12px) saturate(160%);
+            color: #ffffff;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 3002;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            transition: background-color 0.2s ease;
+        }
+
+        .lightbox-arrow:hover {
+            background: rgba(255, 255, 255, 0.52);
+        }
+
+        .lightbox-arrow.prev {
+            left: 18px;
+        }
+
+        .lightbox-arrow.next {
+            right: 18px;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.32);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            backdrop-filter: blur(12px) saturate(160%);
+            color: #ffffff;
+            font-size: 1.7rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 3002;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            transition: background-color 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.52);
+        }
+
+        .lightbox-caption {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(25, 25, 30, 0.58);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            backdrop-filter: blur(12px) saturate(160%);
+            color: #ffffff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            text-align: center;
+            max-width: 90vw;
+            z-index: 3002;
+            pointer-events: none;
+        }
+
+        .prop-room {
+            display: none;
+            padding: 10px 18px;
+            font-weight: 600;
+            color: var(--accent-solid);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .prop-arrow {
+            position: absolute;
+            top: 130px;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.55);
+            color: var(--text-main);
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 2;
+            transition: background-color 0.2s ease;
+        }
+
+        .prop-arrow:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .prop-arrow.prev {
+            left: 12px;
+        }
+
+        .prop-arrow.next {
+            right: 12px;
+        }
+
+        .prop-counter {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            z-index: 2;
+        }
+
+        /* Textbereich */
+        .prop-body {
+            flex: 1;
+            padding: 20px 25px 10px 25px;
+        }
+
+        .prop-badge {
+            display: inline-block;
+            background: var(--accent-rose);
+            color: var(--accent-solid);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .prop-title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .prop-logo {
+            height: 42px;
+            width: auto;
+            display: block;
+        }
+
+        .prop-body h3 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .prop-tagline {
+            color: var(--accent-solid);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .prop-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .prop-desc a {
+            color: var(--accent-solid);
+        }
+
+        .prop-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .prop-chip {
+            background: var(--accent-rose);
+            color: var(--accent-solid);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* Fußbereich mit Anfragen-Button */
+        .prop-footer {
+            padding: 14px 25px 22px 25px;
+            margin-top: auto;
+        }
+
+        .prop-request {
+            display: inline-block;
+        }
+
+        /* BEWERTUNGEN */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card-custom {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .testimonial-stars {
+            color: #f59e0b;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .review-card-custom h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .review-card-custom p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        /* KONTAKTFORMULAR */
+        .contact {
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 550px;
+            margin: 30px auto 0 auto;
+        }
+
+        form input, form textarea {
+            padding: 14px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: #ffffff;
+        }
+
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: var(--accent-solid);
+        }
+
+        .form-success {
+            background-color: #e6f4ea;
+            color: #137333;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ceead6;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-solid) !important;
+            color: #ffffff !important;
+            padding: 12px 26px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--text-main) !important;
+        }
+
+        /* GOOGLE MAPS */
+        .map-container {
+            max-width: 550px;
+            margin: 40px auto 20px auto;
+            text-align: left;
+        }
+
+        .map-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .map-frame {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .map-frame iframe {
+            display: block;
+            width: 100%;
+            height: 280px;
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 900px;
+        }
+
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 20px 25px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+        }
+
+        .faq-icon {
+            font-size: 1.4rem;
+            color: var(--accent-solid);
+            font-weight: 400;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            padding: 0 25px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .faq-answer p {
+            padding-bottom: 20px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #f4f4f4;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: rgba(37, 211, 102, 0.75);
+            color: #ffffff;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+            opacity: 0.8;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #25d366;
+            opacity: 1;
+            transform: scale(1.08);
+        }
+
+        /* RESPONSIVE */
+        @media (min-width: 769px) {
+            .lang-flags a:hover {
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .props-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 5%;
+            }
+
+            .logo-area img {
+                height: 70px;
+            }
+
+            .header-actions {
+                gap: 12px;
+            }
+
+            .lang-flags {
+                gap: 8px;
+            }
+
+            .lang-flags img {
+                width: 24px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border-light);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+            }
+
+            nav.active {
+                max-height: 380px;
+            }
+
+            nav ul {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                padding: 10px 0;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav a {
+                display: block;
+                padding: 12px 0;
+                font-size: 1.05rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding: 30px 5%;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.1rem;
+            }
+
+            .hero-content .btn {
+                align-self: center;
+            }
+
+            .hero-carousel {
+                width: 100%;
+                height: 240px;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+
+            .about, .services, .properties, .reviews, .faq, .contact {
+                padding: 40px 5%;
+            }
+
+            .about-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .team-text-area .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profiles-container {
+                grid-template-columns: 1fr;
+            }
+
+            .prop-slide img {
+                height: 220px;
+            }
+
+            .prop-arrow {
+                top: 110px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dezenter Weihnachts- & Neujahrsgruß -->
+    <div class="holiday-bar" role="note">
+        <svg class="holiday-tree" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2L6.5 9.5H9.5L5 15.5H8.8L4 21.5H20L15.2 15.5H19L14.5 9.5H17.5L12 2Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 21.5V26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="10.5" r="1.1" fill="currentColor"/>
+            <circle cx="9.8" cy="16.5" r="1.1" fill="currentColor"/>
+            <circle cx="14.4" cy="17.2" r="1.1" fill="currentColor"/>
+        </svg>
+        <span class="holiday-text" data-key="holiday_wish">Frohe Weihnachten und ein gesundes, glückliches neues Jahr wünscht Home &amp; Heart.</span>
+    </div>
+
+    <!-- Header -->
+    <header id="siteHeader">
+        <div class="logo-area">
+            <a href="#">
+                <img src="logo-gm.png" alt="Home & Heart Logo">
+            </a>
+        </div>
+
+        <nav id="navMenu">
+            <ul>
+                <li><a href="#services" data-key="nav_services">Dienstleistungen</a></li>
+                <li><a href="#properties" data-key="nav_props">Objekte</a></li>
+                <li><a href="#about" data-key="nav_about">Über uns</a></li>
+                <li><a href="#reviews" data-key="nav_reviews">Bewertungen</a></li>
+                <li><a href="#faq" data-key="nav_faq">FAQ</a></li>
+                <li><a href="#contact" data-key="nav_contact">Kontakt</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <div class="lang-flags">
+                <a href="#" data-lang="en" id="lang-en" title="English">
+                    <img src="https://flagcdn.com/w40/gb.png" alt="English">
+                </a>
+                <a href="#" data-lang="de" id="lang-de" title="Deutsch">
+                    <img src="https://flagcdn.com/w40/de.png" alt="Deutsch">
+                </a>
+                <a href="#" data-lang="es" id="lang-es" title="Español">
+                    <img src="https://flagcdn.com/w40/es.png" alt="Español">
+                </a>
+                <a href="#" data-lang="nl" id="lang-nl" title="Nederlands">
+                    <img src="https://flagcdn.com/w40/nl.png" alt="Nederlands">
+                </a>
+                <a href="#" data-lang="hu" id="lang-hu" title="Magyar">
+                    <img src="https://flagcdn.com/w40/hu.png" alt="Magyar">
+                </a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 data-key="hero_title">Dein Zuhause, <span>Unsere Leidenschaft</span></h1>
+                <p data-key="hero_sub">Deine Immobilie, Familie & Gäste in besten Händen an der Costa del Sol.</p>
+                <a href="#contact" class="btn" data-key="hero_btn">Jetzt Kontakt aufnehmen</a>
+            </div>
+
+            <div class="hero-carousel">
+                <div class="carousel-track">
+                    <img src="palme.jpg" alt="Beach at Costa del Sol" class="carousel-img active">
+                    <img src="meer.jpg" alt="Coast Costa del Sol" class="carousel-img">
+                    <img src="bucht.jpg" alt="Sea and Sun" class="carousel-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Über uns -->
+    <section id="about" class="about">
+        <h2 class="section-title" data-key="about_heading">Über uns – Gabriella & Marco</h2>
+        <div class="about-layout">
+            <div class="team-photo">
+                <img src="Gab&Mar.jpeg" alt="Gabriella & Marco" class="profil-foto" style="border-radius: 16px;">
+            </div>
+            <div class="team-text-area">
+                <p class="story-text" data-key="about_text1">Es gibt Orte, an denen man sich sofort zuhause fühlt. Für uns ist Manilva genau so ein Ort geworden. Die Sonne, das Meer, die Menschen – und dieses Gefühl, dass das Leben hier ein bisschen süßer schmeckt.</p>
+                <p class="story-text" data-key="about_text2">Als wir hier ankamen, wussten wir nicht, dass wir einmal „die guten Nachbarn“ für so viele Menschen werden würden. Heute sind wir genau das: Gabriella und Marco – zwei Menschen, die sich kümmern, anpacken und mit Herz dafür sorgen, dass dein Zuhause an der Costa del Sol in den besten Händen ist.</p>
+
+                <h4 data-key="story_title">🌿 Unsere Geschichte</h4>
+                <p class="story-text" data-key="story_text">Unsere Geschichte ist keine klassische Unternehmensgeschichte. Es gab keinen Businessplan, keine Strategie. Es gab nur uns – und die Menschen um uns herum. Viele Eigentümer pendeln zwischen Ländern, empfangen Gäste, renovieren oder sind einfach nicht immer vor Ort. Und immer wieder hörten wir denselben Satz: „Ich brauche jemanden, dem ich wirklich vertrauen kann.“ Wir halfen zuerst Freunden, dann Nachbarn, dann deren Freunden – und irgendwann wurde aus kleinen Gefälligkeiten ein echter Service. Ein Service, der aus Herz entstanden ist. Und genau deshalb funktioniert er so gut.</p>
+
+                <div class="team-grid">
+                    <div class="team-card">
+                        <h4 data-key="card1_title">Zuverlässigkeit</h4>
+                        <p data-key="card1_text">Wir behandeln dein Zuhause, als wäre es unser eigenes. Wir sind pünktlich, arbeiten sauber und sind jederzeit unkompliziert erreichbar.</p>
+                    </div>
+                    <div class="team-card">
+                        <h4 data-key="card2_title">Leidenschaft</h4>
+                        <p data-key="card2_text">Wir arbeiten mit Herz – nicht nur mit Werkzeugen. Wir übernehmen Verantwortung – nicht nur Aufgaben.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile -->
+    <section class="about-profiles-section">
+        <div class="profiles-container">
+            <div class="profile-card-box">
+                <h3 data-key="gabriella_heading">Gabriella – Das Herz im Hintergrund</h3>
+                <p data-key="gabriella_text1">Gabriella ist diejenige, die jedes Zuhause sofort „spürt“. Sie sieht, was getan werden muss, noch bevor du es aussprichst. Mit der Fürsorge einer Mutter kümmert sie sich um Haustiere und Gäste – und mit der Gründlichkeit einer Perfektionistin sorgt sie dafür, dass jedes Zuhause sauber, ordentlich und einladend ist.</p>
+            </div>
+
+            <div class="profile-card-box">
+                <h3 data-key="marco_heading">Marco – Der Mann für Technik & Anpacken</h3>
+                <p data-key="marco_text1">Ob Reparaturen, Instandhaltung, Transport oder technische Handgriffe – Marco packt an, wo andere aufgeben. Mit handwerklichem Geschick und Pragmatismus sorgt er dafür, dass technisch alles reibungslos läuft und jedes Problem gelöst wird.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leistungen -->
+    <section id="services" class="services">
+        <h2 class="section-title" data-key="services_heading">Unsere Leistungen</h2>
+        <div class="service-grid">
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="Hausservice.jpeg" alt="Home Service & Renovation" class="service-img">
+                </div>
+                <div class="card-content-inner">
+                    <h3 data-key="srv1_title">Home Service & Renovierung</h3>
+                    <p data-key="srv1_short">Wir kümmern uns mit Herz um alles, was dein Zuhause schöner und sicherer macht.</p>
+                    <div class="card-long-text">
+                        <p data-key="srv1_long">Ob frischer Anstrich oder kleine Reparaturen – wir packen an, damit dein Zuhause immer in bestem Zustand bleibt. Wir arbeiten sauber, sorgfältig und hinterlassen jeden Raum besenrein. Auf Wunsch besorgen wir alle Materialien und koordinieren den gesamten Ablauf. Du bekommst regelmäßige Updates, damit du immer weißt, was gerade passiert.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="key.jpg" alt="HomeCare & Keyholding" class="service-img">
+                </div>
+                <div class="card-content-inner">
+                    <h3 data-key="srv2_title">HomeCare & Keyholding</h3>
+                    <p data-key="srv2_short">Wir passen liebevoll auf dein Zuhause auf, wenn du weit weg bist.</p>
+                    <div class="card-long-text">
+                        <p data-key="srv2_long">Wir kümmern uns um dein Zuhause, wenn du nicht vor Ort bist – zuverlässig, aufmerksam und mit viel Herz. Wir lüften, kontrollieren, gießen Pflanzen, leeren den Briefkasten und sind nach Unwettern sofort vor Ort. Du erhältst Foto-Updates, damit du jederzeit weißt, dass alles in Ordnung ist. Dein Schlüssel ist bei uns absolut sicher.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="Welcomservice.jpg" alt="Welcome Service" class="service-img">
+                </div>
+                <div class="card-content-inner">
+                    <h3 data-key="srv3_title">Welcome Service</h3>
+                    <p data-key="srv3_short">Wir bereiten alles warm und persönlich vor, damit du oder deine Gäste sich sofort zuhause fühlen.</p>
+                    <div class="card-long-text">
+                        <p data-key="srv3_long">Stell dir vor, du kommst nach einer langen Reise an, und alles ist bereits perfekt vorbereitet. Frische Lebensmittel, gekühlte Getränke, Brot, Blumen und lokale Spezialitäten warten auf dich. Die Immobilie ist gelüftet, sauber und einladend. Auf Wunsch empfangen wir dich oder deine Gäste persönlich.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="HausinHand.jpeg" alt="Guest Management" class="service-img">
+                </div>
+                <div class="card-content-inner">
+                    <h3 data-key="srv4_title">Gästebetreuung</h3>
+                    <p data-key="srv4_short">Wir empfangen deine Gäste mit echter Herzlichkeit und sorgen für einen rundum schönen Aufenthalt.</p>
+                    <div class="card-long-text">
+                        <p data-key="srv4_long">Deine Gäste sollen sich willkommen fühlen – und genau dafür sorgen wir. Wir übernehmen Check-in, Check-out, Schlüsselübergabe und Einweisung. Die Immobilie wird sauber, ordentlich und liebevoll vorbereitet. Wir kümmern uns um Wäschewechsel, kleine Reparaturen und sind bei Fragen jederzeit erreichbar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="ferienwohnung.jpg" alt="Ferienwohnung mieten und kaufen" class="service-img">
+                </div>
+                <div class="card-content-inner">
+                    <h3 data-key="srv5_title">Ferienwohnung mieten & kaufen</h3>
+                    <p data-key="srv5_short">Du suchst eine Ferienwohnung zum Mieten oder Kaufen? Wir helfen dir, die passende Wohnung zu finden.</p>
+                    <div class="card-long-text">
+                        <p data-key="srv5_long">Ob für ein paar Wochen Urlaub oder als Investition bzw. Rückzugsort: Wir kennen den Markt, die Objekte und die Menschen vor Ort. Wir zeigen dir passende Angebote, begleiten dich zu den Besichtigungen und unterstützen dich mit ehrlicher Einschätzung und persönlichem Einsatz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="Dog.jpeg" alt="PetCare" class="service-img">
+                </div>
+                <div class="card-content-inner">
+                    <h3 data-key="srv6_title">PetCare</h3>
+                    <p data-key="srv6_short">Wir kümmern uns mit viel Liebe und Geduld um deine Fellnasen, als wären sie unsere eigenen.</p>
+                    <div class="card-long-text">
+                        <p data-key="srv6_long">Tiere sind Familienmitglieder – und genauso behandeln wir sie. Wir füttern, gehen spazieren, spielen, pflegen und geben Medikamente, wenn nötig. Du erhältst Foto-Updates, damit du immer weißt, dass es deinem Vierbeiner gut geht. Auf Wunsch nehmen wir dein Haustier auch bei uns auf.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Ferienwohnungen -->
+    <section id="properties" class="properties">
+        <h2 class="section-title" data-key="props_heading">Unsere Ferienwohnungen</h2>
+        <p class="section-sub" data-key="props_sub">Ausgewählte Objekte zum Mieten und Kaufen.</p>
+        <div class="props-grid" id="propGrid"></div>
+    </section>
+
+    <!-- Bewertungen -->
+    <section class="reviews" id="reviews">
+        <h2 class="section-title" data-key="reviews_heading">Bewertungen – Home & Heart</h2>
+        <div class="reviews-grid">
+            <div class="review-card-custom">
+                <div class="testimonial-stars">★★★★★</div>
+                <h3 data-key="rev1_title">🐾 PetCare – Krystyna (Benahavís)</h3>
+                <p data-key="rev1_text">Ich musste für zehn Tage ins Ausland fliegen und wollte meine liebe Hündin Tigi, die schon elf Jahre alt ist, nicht mitnehmen – die Reise wäre einfach zu anstrengend für sie gewesen. Meine Anfrage war sehr kurzfristig, aber Gabriella und Marco haben unglaublich flexibel reagiert, wofür ich ihnen sehr dankbar bin. Sie haben Tigi bei sich zuhause aufgenommen und sich um sie gekümmert, als wäre es ihr eigener Hund. Als ich zurückkam, war mein Hund entspannt, zufrieden und ausgeglichen.</p>
+            </div>
+            <div class="review-card-custom">
+                <div class="testimonial-stars">★★★★★</div>
+                <h3 data-key="rev2_title">🏡 Airbnb-Gästebetreuung – Peter (Duquesa Village)</h3>
+                <p data-key="rev2_text">Ich vermiete meine Wohnung in Manilva über Airbnb und bin beruflich viel unterwegs. Deshalb brauche ich jemanden, der absolut zuverlässig ist, flexibel auf Gästewünsche reagiert und alles mit Herz macht. Genau das sind Gabriella und Marco. Seit vielen Monaten betreuen sie meine Feriengäste und kümmern sich um alles. Ich bin unglaublich zufrieden und vertraue den beiden zu 100 %.</p>
+            </div>
+            <div class="review-card-custom">
+                <div class="testimonial-stars">★★★★★</div>
+                <h3 data-key="rev3_title">🎨 Hausservice & Renovierung – Judith (Sotogrande)</h3>
+                <p data-key="rev3_text">Ich brauchte dringend einen frischen Anstrich für meine kleine Wohnung in Sotogrande – schnell, sauber und ohne großes Drama. Gabriella und Marco haben sofort zugesagt und waren extrem flexibel. Sie kamen pünktlich, arbeiteten sorgfältig und viel schneller, als ich erwartet hatte. Ein Service, wie man ihn sich wünscht – unkompliziert, freundlich und mit echtem Herz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <h2 class="section-title" data-key="faq_heading">Häufig gestellte Fragen (FAQ)</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span data-key="faq1_q">Wie funktioniert die Schlüsselübergabe bei deiner Abwesenheit?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p data-key="faq1_a">Wir verwalten deinen Ersatzschlüssel absolut sicher. Bei deiner An- oder Abreise sowie für Handwerker oder Gäste übernehmen wir die persönliche und zuverlässige Übergabe direkt vor Ort.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span data-key="faq2_q">Was passiert im Notfall (z. B. Wasserschaden oder Sturmschaden)?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p data-key="faq2_a">Im Ernstfall sind wir schnell zur Stelle. Nach Unwettern kontrollieren wir deine Immobilie proaktiv. Bei akuten Schäden koordinieren wir sofort vertrauenswürdige Handwerker und halten dich durchgehend auf dem Laufenden.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span data-key="faq3_q">In welchem Gebiet sind wir im Einsatz?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p data-key="faq3_a">Unser Schwerpunkt liegt in Manilva und der umliegenden Costa del Sol – von Gibraltar bis Marbella decken wir den gesamten Küstenbereich ab.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span data-key="faq4_q">Wie werden die Dienstleistungen abgerechnet?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p data-key="faq4_a">Wir bieten flexible Pakete für die laufende Betreuung sowie individuelle Abrechnungen nach Aufwand für maßgeschneiderte Services. Transparenz steht bei uns an erster Stelle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="contact" class="contact">
+        <h2 class="section-title" data-key="contact_heading">Kontakt</h2>
+        <p class="story-text" style="text-align: center;" data-key="contact_sub">Wir freuen uns darauf, dich kennenzulernen. Dein Zuhause, deine Familie, deine Gäste – bei uns in besten Händen.</p>
+
+        <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+            <input type="hidden" name="access_key" value="79149d0d-e625-48be-a72e-27f2081aa605">
+
+            <input type="text" name="name" id="inputName" placeholder="Dein Name" required>
+            <input type="email" name="email" id="inputEmail" placeholder="Deine E-Mail-Adresse" required>
+            <textarea name="message" id="inputMsg" rows="5" placeholder="Deine Nachricht..." required></textarea>
+
+            <button type="submit" class="btn" id="submitBtn">
+                <span class="btn-text" data-key="form_btn">Nachricht senden</span>
+            </button>
+
+            <div id="formSuccess" class="form-success" style="display: none;" data-key="form_success">
+                Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.
+            </div>
+        </form>
+
+        <div class="map-container">
+            <div class="map-title" data-key="map_title">Unser Einsatzgebiet: Von Marbella bis Gibraltar</div>
+            <div class="map-frame">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d104545.92215654032!2d-5.289297587637841!3d36.37688325983796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sde!2ses!4v1722863000000!5m2!1sde!2ses"
+                    width="100%"
+                    height="320"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-key="footer_text">&copy; 2026 Home & Heart – Marco Rausch. Alle Rechte vorbehalten.</p>
+    </footer>
+
+    <a href="https://wa.me/34677941445" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Chat">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.6 2.137 8.038l-2.137 7.962 8.138-2.112c2.375 1.287 5.1 1.962 7.862 1.962 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.338c-2.437 0-4.813-0.65-6.9-1.887l-0.5-0.3-5.187 1.35 1.387-5.05-0.325-0.512c-1.337-2.112-2.037-4.575-2.037-7.1 0-7.362 5.987-13.35 13.35-13.35s13.35 5.988 13.35 13.35-5.988 13.35-13.35 13.35zM22.913 19.538c-0.375-0.187-2.225-1.1-2.575-1.225s-0.6-0.188-0.85 0.187c-0.25 0.375-0.975 1.225-1.2 1.475s-0.437 0.3-0.812 0.113c-0.375-0.187-1.587-0.587-3.025-1.862-1.112-0.987-1.862-2.213-2.075-2.588s-0.025-0.575 0.163-0.762c0.162-0.162 0.375-0.425 0.562-0.638s0.25-0.375 0.375-0.625c0.125-0.25 0.062-0.475-0.031-0.662s-0.85-2.05-1.162-2.812c-0.3-0.738-0.612-0.638-0.837-0.65s-0.45-0.012-0.688-0.012c-0.237 0-0.625 0.087-0.95 0.437s-1.25 1.225-1.25 2.987c0 1.763 1.288 3.463 1.463 3.7s2.525 3.85 6.125 5.388c0.862 0.375 1.537 0.6 2.062 0.762 0.862 0.275 1.65 0.237 2.275 0.138 0.688-0.1 2.225-0.912 2.537-1.787s0.312-1.625 0.225-1.787c-0.087-0.163-0.325-0.25-0.7-0.437z"/>
+        </svg>
+    </a>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Schließen">&times;</button>
+        <button type="button" class="lightbox-arrow prev" id="lightboxPrev" aria-label="Vorheriges Bild">‹</button>
+        <img id="lightboxImg" src="" alt="">
+        <button type="button" class="lightbox-arrow next" id="lightboxNext" aria-label="Nächstes Bild">›</button>
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+
+    <script>
+        /* ===== ÜBERSETZUNGEN ===== */
+        const translations = {
+            de: {
+                holiday_wish: "Frohe Weihnachten und ein gesundes, glückliches neues Jahr wünscht Home &amp; Heart.",
+                nav_services: "Dienstleistungen",
+                nav_props: "Objekte",
+                nav_about: "Über uns",
+                nav_reviews: "Bewertungen",
+                nav_faq: "FAQ",
+                nav_contact: "Kontakt",
+                hero_title: "Dein Zuhause, <span>Unsere Leidenschaft</span>",
+                hero_sub: "Deine Immobilie, Familie & Gäste in besten Händen an der Costa del Sol.",
+                hero_btn: "Jetzt Kontakt aufnehmen",
+                about_heading: "Über uns – Gabriella & Marco",
+                about_text1: "Es gibt Orte, an denen man sich sofort zuhause fühlt. Für uns ist Manilva genau so ein Ort geworden. Die Sonne, das Meer, die Menschen – und dieses Gefühl, dass das Leben hier ein bisschen süßer schmeckt.",
+                about_text2: "Als wir hier ankamen, wussten wir nicht, dass wir einmal „die guten Nachbarn“ für so viele Menschen werden würden. Heute sind wir genau das: Gabriella und Marco – zwei Menschen, die sich kümmern, anpacken und mit Herz dafür sorgen, dass dein Zuhause an der Costa del Sol in den besten Händen ist.",
+                story_title: "🌿 Unsere Geschichte",
+                story_text: "Unsere Geschichte ist keine klassische Unternehmensgeschichte. Es gab keinen Businessplan, keine Strategie. Es gab nur uns – und die Menschen um uns herum. Viele Eigentümer pendeln zwischen Ländern, empfangen Gäste, renovieren oder sind einfach nicht immer vor Ort. Und immer wieder hörten wir denselben Satz: „Ich brauche jemanden, dem ich wirklich vertrauen kann.“ Wir halfen zuerst Freunden, dann Nachbarn, dann deren Freunden – und irgendwann wurde aus kleinen Gefälligkeiten ein echter Service. Ein Service, der aus Herz entstanden ist. Und genau deshalb funktioniert er so gut.",
+                card1_title: "Zuverlässigkeit",
+                card1_text: "Wir behandeln dein Zuhause, als wäre es unser eigenes. Wir sind pünktlich, arbeiten sauber und sind jederzeit unkompliziert erreichbar.",
+                card2_title: "Leidenschaft",
+                card2_text: "Wir arbeiten mit Herz – nicht nur mit Werkzeugen. Wir übernehmen Verantwortung – nicht nur Aufgaben.",
+                gabriella_heading: "Gabriella – Das Herz im Hintergrund",
+                gabriella_text1: "Gabriella ist diejenige, die jedes Zuhause sofort „spürt“. Sie sieht, was getan werden muss, bevor man es überhaupt ausspricht. Mit der Fürsorge einer Mama kümmert sie sich um Haustiere und Gäste – und mit der Gründlichkeit einer Perfektionistin sorgt sie dafür, dass jede Immobilie sauber, ordentlich und einladend ist. Sie spricht mehrere Sprachen und schafft es, dass sich jeder Mensch – egal woher er kommt – sofort wohlfühlt.",
+                marco_heading: "Marco – Der Mann für Technik & Anpacken",
+                marco_text1: "Marco ist der ruhige, verlässliche Fels in der Brandung. Er repariert, montiert, streicht, kontrolliert, organisiert – und hat immer ein Auge für Details. Wenn ein Sturm war, ist er der Erste, der vor Ort ist. Wenn etwas kaputtgeht, findet er eine Lösung. Wenn Gäste ankommen, empfängt er sie mit einem Lächeln, das sofort Vertrauen schafft.",
+                services_heading: "Unsere Leistungen",
+                srv1_title: "Home Service & Renovierung",
+                srv1_short: "Wir kümmern uns mit Herz um alles, was dein Zuhause schöner und sicherer macht.",
+                srv1_long: "Ob frischer Anstrich oder kleine Reparaturen – wir packen an, damit dein Zuhause immer in bestem Zustand bleibt. Wir arbeiten sauber, sorgfältig und hinterlassen jeden Raum besenrein. Auf Wunsch besorgen wir alle Materialien und koordinieren den gesamten Ablauf. Du bekommst regelmäßige Updates, damit du immer weißt, was gerade passiert.",
+                srv2_title: "HomeCare & Keyholding",
+                srv2_short: "Wir passen liebevoll auf dein Zuhause auf, wenn du weit weg bist.",
+                srv2_long: "Wir kümmern uns um dein Zuhause, wenn du nicht vor Ort bist – zuverlässig, aufmerksam und mit viel Herz. Wir lüften, kontrollieren, gießen Pflanzen, leeren den Briefkasten und sind nach Unwettern sofort vor Ort. Du erhältst Foto-Updates, damit du jederzeit weißt, dass alles in Ordnung ist. Dein Schlüssel ist bei uns absolut sicher.",
+                srv3_title: "Welcome Service",
+                srv3_short: "Wir bereiten alles warm und persönlich vor, damit du oder deine Gäste sich sofort zuhause fühlen.",
+                srv3_long: "Stell dir vor, du kommst nach einer langen Reise an, und alles ist bereits perfekt vorbereitet. Frische Lebensmittel, gekühlte Getränke, Brot, Blumen und lokale Spezialitäten warten auf dich. Die Immobilie ist gelüftet, sauber und einladend. Auf Wunsch empfangen wir dich oder deine Gäste persönlich.",
+                srv4_title: "Gästebetreuung",
+                srv4_short: "Wir empfangen deine Gäste mit echter Herzlichkeit und sorgen für einen rundum schönen Aufenthalt.",
+                srv4_long: "Deine Gäste sollen sich willkommen fühlen – und genau dafür sorgen wir. Wir übernehmen Check-in, Check-out, Schlüsselübergabe und Einweisung. Die Immobilie wird sauber, ordentlich und liebevoll vorbereitet. Wir kümmern uns um Wäschewechsel, kleine Reparaturen und sind bei Fragen jederzeit erreichbar.",
+                srv5_title: "Ferienwohnung mieten & kaufen",
+                srv5_short: "Du suchst eine Ferienwohnung zum Mieten oder Kaufen? Wir helfen dir, die passende Wohnung zu finden.",
+                srv5_long: "Ob für ein paar Wochen Urlaub oder als Investition bzw. Rückzugsort: Wir kennen den Markt, die Objekte und die Menschen vor Ort. Wir zeigen dir passende Angebote, begleiten dich zu den Besichtigungen und unterstützen dich mit ehrlicher Einschätzung und persönlichem Einsatz.",
+                srv6_title: "PetCare",
+                srv6_short: "Wir kümmern uns mit viel Liebe und Geduld um deine Fellnasen, als wären sie unsere eigenen.",
+                srv6_long: "Tiere sind Familienmitglieder – und genauso behandeln wir sie. Wir füttern, gehen spazieren, spielen, pflegen und geben Medikamente, wenn nötig. Du erhältst Foto-Updates, damit du immer weißt, dass es deinem Vierbeiner gut geht. Auf Wunsch nehmen wir dein Haustier auch bei uns auf.",
+                props_heading: "Unsere Ferienwohnungen",
+                props_sub: "Ausgewählte Objekte zum Mieten und Kaufen.",
+                prop_rent: "Zum Mieten",
+                prop_sale: "Zum Kauf",
+                prop_beds: "Schlafzimmer",
+                prop_size: "Wohnfläche",
+                prop_price: "Kaufpreis",
+                prop_prev: "Vorheriges Bild",
+                prop_next: "Nächstes Bild",
+                prop_request: "Anfragen",
+                reviews_heading: "Bewertungen – Home & Heart",
+                rev1_title: "🐾 PetCare – Krystyna (Benahavís)",
+                rev1_text: "Ich musste für zehn Tage ins Ausland fliegen und wollte meine liebe Hündin Tigi, die schon elf Jahre alt ist, nicht mitnehmen – die Reise wäre einfach zu anstrengend für sie gewesen. Meine Anfrage war sehr kurzfristig, aber Gabriella und Marco haben unglaublich flexibel reagiert, wofür ich ihnen sehr dankbar bin. Sie haben Tigi bei sich zuhause aufgenommen und sich um sie gekümmert, als wäre es ihr eigener Hund. Als ich zurückkam, war mein Hund entspannt, zufrieden und ausgeglichen.",
+                rev2_title: "🏡 Airbnb-Gästebetreuung – Peter (Duquesa Village)",
+                rev2_text: "Ich vermiete meine Wohnung in Manilva über Airbnb und bin beruflich viel unterwegs. Deshalb brauche ich jemanden, der absolut zuverlässig ist, flexibel auf Gästewünsche reagiert und alles mit Herz macht. Genau das sind Gabriella und Marco. Seit vielen Monaten betreuen sie meine Feriengäste und kümmern sich um alles. Ich bin unglaublich zufrieden und vertraue den beiden zu 100 %.",
+                rev3_title: "🎨 Hausservice & Renovierung – Judith (Sotogrande)",
+                rev3_text: "Ich brauchte dringend einen frischen Anstrich für meine kleine Wohnung in Sotogrande – schnell, sauber und ohne großes Drama. Gabriella und Marco haben sofort zugesagt und waren extrem flexibel. Sie kamen pünktlich, arbeiteten sorgfältig und viel schneller, als ich erwartet hatte. Ein Service, wie man ihn sich wünscht – unkompliziert, freundlich und mit echtem Herz.",
+                faq_heading: "FAQ – Häufige Fragen",
+                faq1_q: "Wie funktioniert die Schlüsselübergabe bei deiner Abwesenheit?",
+                faq1_a: "Wir verwalten deinen Ersatzschlüssel absolut sicher. Bei deiner An- oder Abreise sowie für Handwerker oder Gäste übernehmen wir die persönliche und zuverlässige Übergabe direkt vor Ort.",
+                faq2_q: "Was passiert im Notfall (z. B. Wasserschaden oder Sturmschaden)?",
+                faq2_a: "Im Ernstfall sind wir schnell zur Stelle. Nach Unwettern kontrollieren wir deine Immobilie proaktiv. Bei akuten Schäden koordinieren wir sofort vertrauenswürdige Handwerker und halten dich durchgehend auf dem Laufenden.",
+                faq3_q: "In welchem Gebiet sind wir im Einsatz?",
+                faq3_a: "Unser Schwerpunkt liegt in Manilva und der umliegenden Costa del Sol – von Gibraltar bis Marbella decken wir den gesamten Küstenbereich ab.",
+                faq4_q: "Wie werden die Dienstleistungen abgerechnet?",
+                faq4_a: "Wir bieten flexible Pakete für die laufende Betreuung sowie individuelle Abrechnungen nach Aufwand für maßgeschneiderte Services. Transparenz steht bei uns an erster Stelle.",
+                contact_heading: "Kontakt",
+                contact_sub: "Wir freuen uns darauf, dich kennenzulernen. Dein Zuhause, deine Familie, deine Gäste – bei uns in besten Händen. Home & Heart – weil Vertrauen ein Gefühl ist.",
+                placeholder_name: "Dein Name",
+                placeholder_email: "Deine E-Mail-Adresse",
+                placeholder_msg: "Deine Nachricht...",
+                form_btn: "Nachricht senden",
+                form_success: "Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.",
+                map_title: "Unser Einsatzgebiet: Von Marbella bis Gibraltar",
+                footer_text: "© 2026 Home & Heart – Marco Rausch. Alle Rechte vorbehalten."
+            },
+
+            en: {
+                holiday_wish: "Merry Christmas and a healthy, happy New Year from Home &amp; Heart.",
+                nav_services: "Services",
+                nav_props: "Properties",
+                nav_about: "About Us",
+                nav_reviews: "Reviews",
+                nav_faq: "FAQ",
+                nav_contact: "Contact",
+                hero_title: "Your Home, <span>Our Passion</span>",
+                hero_sub: "Your home, your family & your guests — in the best hands on the Costa del Sol.",
+                hero_btn: "Get in Touch",
+                about_heading: "About Us – Gabriella & Marco",
+                about_text1: "There are places where you instantly feel at home. For us, Manilva became exactly that. The sun, the sea, the people — and that feeling that life tastes just a little sweeter here.",
+                about_text2: "When we arrived, we had no idea that we would one day become “the good neighbours” for so many people. Today, that’s exactly who we are: Gabriella and Marco — two people who care, who help, who show up, and who look after your home on the Costa del Sol with genuine heart.",
+                story_title: "🌿 Our Story",
+                story_text: "Our story isn’t a typical business story. There was no business plan, no strategy. There was only us — and the people around us. Many homeowners travel between countries, welcome guests, renovate, or simply can’t always be here. And again and again, we heard the same sentence: “I need someone I can truly trust.” We started by helping friends, then neighbours, then their friends — and at some point, small favours turned into a real service. A service born from heart. And that’s exactly why it works so well.",
+                card1_title: "Reliability",
+                card1_text: "We treat your home as if it were our own. We are punctual, work cleanly, and are always easily reachable via WhatsApp.",
+                card2_title: "Passion",
+                card2_text: "We work with heart — not just with tools. We take responsibility — not just tasks.",
+                gabriella_heading: "Gabriella – The Heart Behind the Scenes",
+                gabriella_text1: "Gabriella is the one who instantly “feels” a home. She sees what needs to be done before anyone even says it. With the care of a mother, she looks after pets and guests — and with the precision of a perfectionist, she makes sure every home is clean, tidy and welcoming. She speaks several languages and has a natural gift for making people feel comfortable, no matter where they come from.",
+                marco_heading: "Marco – The Man for Technology & Hands-On Work",
+                marco_text1: "Marco is the calm, reliable rock you can count on. He repairs, installs, paints, checks, organises — and always pays attention to the details. After a storm, he’s the first one on site. When something breaks, he finds a solution. When guests arrive, he welcomes them with a smile that instantly builds trust.",
+                services_heading: "Our Services",
+                srv1_title: "Home Service & Renovation",
+                srv1_short: "We take care of everything that makes your home safer and more beautiful — with genuine heart.",
+                srv1_long: "Whether fresh paint or small repairs — we handle everything to keep your home in perfect condition. We work cleanly, carefully and leave every room spotless. If you wish, we can purchase all materials and coordinate the entire process. You receive regular updates so you always know what’s happening.",
+                srv2_title: "HomeCare & Keyholding",
+                srv2_short: "We lovingly look after your home when you’re far away.",
+                srv2_long: "We take care of your home when you’re not here — reliably, attentively and with heart. We air out rooms, check everything, water plants, empty the mailbox and are on site immediately after storms. You receive photo updates so you always know your home is safe. Your key is stored with absolute security.",
+                srv3_title: "Welcome Service",
+                srv3_short: "We prepare everything warmly and personally so you or your guests feel at home from the first moment.",
+                srv3_long: "Imagine arriving after a long journey and everything is already perfectly prepared. Fresh groceries, chilled drinks, bread, flowers and local specialties await you. Your home is aired out, clean and welcoming. If you wish, we personally welcome you or your guests.",
+                srv4_title: "Guest Management",
+                srv4_short: "We welcome your guests with genuine warmth and ensure a wonderful stay.",
+                srv4_long: "Your guests should feel welcome — and that’s exactly what we make happen. We handle check-in, check-out, key handover and orientation. Your home is prepared cleanly, neatly and with love. We take care of laundry changes, small repairs and are available for questions at any time.",
+                srv5_title: "Holiday Apartments: Rent & Buy",
+                srv5_short: "Looking for a holiday apartment to rent or buy? We help you find the right property.",
+                srv5_long: "Whether for a few weeks of holiday rental or as an investment or retreat: we know the market, the properties and the local people. We show you suitable offers, accompany you to viewings and support you with honest advice and personal commitment.",
+                srv6_title: "Pet Care",
+                srv6_short: "We care for your furry friends with love and patience — as if they were our own.",
+                srv6_long: "Pets are family — and that’s exactly how we treat them. We feed, walk, play, groom and give medication when needed. You receive photo updates so you always know your pet is happy and safe. If you wish, your pet can even stay with us at home.",
+                props_heading: "Our Holiday Apartments",
+                props_sub: "A selection of properties to rent and to buy.",
+                prop_rent: "For rent",
+                prop_sale: "For sale",
+                prop_beds: "Bedrooms",
+                prop_size: "Living area",
+                prop_price: "Price",
+                prop_prev: "Previous image",
+                prop_next: "Next image",
+                prop_request: "Enquire",
+                reviews_heading: "Reviews – Home & Heart",
+                rev1_title: "🐾 PetCare – Krystyna (Benahavís)",
+                rev1_text: "I had to travel abroad for ten days and didn’t want to take my sweet dog Tigi with me — she’s eleven years old, and the trip would have been too exhausting for her. My request was very last-minute, but Gabriella and Marco reacted incredibly flexibly, and I’m so grateful for that. They welcomed Tigi into their home and cared for her as if she were their own. When I returned, my dog was calm, happy and completely balanced.",
+                rev2_title: "🏡 Airbnb Guest Management – Peter (Duquesa Village)",
+                rev2_text: "I rent out my apartment in Manilva on Airbnb and travel a lot for work. So I need someone who is absolutely reliable, flexible with guest requests and works with heart. That’s exactly who Gabriella and Marco are. They’ve been managing my short-term rental for many months and take care of everything. I’m incredibly satisfied and trust them 100%.",
+                rev3_title: "🎨 Home Service & Renovation – Judith (Sotogrande)",
+                rev3_text: "I urgently needed a fresh coat of paint for my small apartment in Sotogrande — quickly, cleanly and without any fuss. Gabriella and Marco agreed immediately and were extremely flexible. They arrived on time, worked carefully and much faster than I expected. A service you wish you could find everywhere — friendly, uncomplicated and full of heart.",
+                faq_heading: "FAQ – Frequently Asked Questions",
+                faq1_q: "How does key handover work when you’re away?",
+                faq1_a: "We store your spare key with absolute security. For your arrival, departure, guests or tradespeople, we handle the personal and reliable handover directly on site.",
+                faq2_q: "What happens in an emergency (e.g., water damage or storm damage)?",
+                faq2_a: "In an emergency, we act quickly. After storms, we proactively check your home. For urgent damage, we immediately coordinate trusted local tradespeople and keep you updated at all times.",
+                faq3_q: "Which areas do you cover?",
+                faq3_a: "Our main area is Manilva and the surrounding Costa del Sol — from Gibraltar up to Marbella, we cover the entire coastline.",
+                faq4_q: "How are services billed?",
+                faq4_a: "We offer flexible packages for ongoing care as well as individual billing based on the work required. Transparency is our top priority.",
+                contact_heading: "Contact",
+                contact_sub: "We look forward to meeting you. Your home, your family, your guests — in the best hands. Home & Heart — because trust is a feeling.",
+                placeholder_name: "Your Name",
+                placeholder_email: "Your Email Address",
+                placeholder_msg: "Your Message...",
+                form_btn: "Send Message",
+                form_success: "Thank you! Your message has been sent successfully.",
+                map_title: "Our Area: From Marbella to Gibraltar",
+                footer_text: "© 2026 Home & Heart – Marco Rausch. All rights reserved."
+            },
+
+            es: {
+                holiday_wish: "Feliz Navidad y un próspero y feliz Año Nuevo os desea Home &amp; Heart.",
+                nav_services: "Servicios",
+                nav_props: "Propiedades",
+                nav_about: "Sobre nosotros",
+                nav_reviews: "Opiniones",
+                nav_faq: "FAQ",
+                nav_contact: "Contacto",
+                hero_title: "Tu Hogar, <span>Nuestra Pasión</span>",
+                hero_sub: "Tu hogar, tu familia y tus huéspedes — en las mejores manos de la Costa del Sol.",
+                hero_btn: "Contactar ahora",
+                about_heading: "Sobre nosotros – Gabriella & Marco",
+                about_text1: "Hay lugares donde uno se siente en casa desde el primer momento. Para nosotros, Manilva se convirtió exactamente en eso. El sol, el mar, la gente… y esa sensación de que la vida aquí sabe un poquito más dulce.",
+                about_text2: "Cuando llegamos, no sabíamos que algún día seríamos “los buenos vecinos” de tantas personas. Hoy somos exactamente eso: Gabriella y Marco — dos personas que cuidan, ayudan, actúan y ponen el corazón en cada detalle para que tu hogar en la Costa del Sol esté en las mejores manos.",
+                story_title: "🌿 Nuestra historia",
+                story_text: "Nuestra historia no es la típica historia empresarial. No hubo plan de negocio, ni estrategia. Solo estábamos nosotros — y las personas a nuestro alrededor. Muchos propietarios viajan entre países, reciben huéspedes, hacen reformas o simplemente no pueden estar siempre aquí. Y una frase se repetía una y otra vez: “Necesito a alguien en quien pueda confiar de verdad.” Empezamos ayudando a amigos, luego a vecinos, luego a los amigos de los vecinos… y poco a poco, los pequeños favores se convirtieron en un servicio real. Un servicio nacido del corazón. Y por eso funciona tan bien.",
+                card1_title: "Fiabilidad",
+                card1_text: "Tratamos tu hogar como si fuera el nuestro. Somos puntuales, trabajamos limpio y siempre estamos disponibles de forma sencilla por WhatsApp.",
+                card2_title: "Pasión",
+                card2_text: "Trabajamos con corazón — no solo con herramientas. Asumimos responsabilidad — no solo tareas.",
+                gabriella_heading: "Gabriella – El corazón detrás de escena",
+                gabriella_text1: "Gabriella es quien “siente” un hogar desde el primer instante. Ve lo que hace falta incluso antes de que alguien lo diga. Con el cariño de una madre, cuida de mascotas y huéspedes — y con la precisión de una perfeccionista, deja cada vivienda limpia, ordenada y acogedora. Habla varios idiomas y tiene un don natural para hacer que cualquier persona se sienta cómoda, venga de donde venga.",
+                marco_heading: "Marco – El hombre de la técnica y el trabajo manual",
+                marco_text1: "Marco es la roca tranquila y fiable en la que siempre puedes confiar. Repara, monta, pinta, revisa, organiza — y siempre presta atención a los detalles. Después de una tormenta, es el primero en estar allí. Si algo se rompe, encuentra una solución. Cuando llegan huéspedes, los recibe con una sonrisa que transmite confianza al instante.",
+                services_heading: "Nuestros servicios",
+                srv1_title: "Servicio del hogar y reformas",
+                srv1_short: "Cuidamos con corazón todo lo que hace tu hogar más bonito y seguro.",
+                srv1_long: "Ya sea una nueva capa de pintura, pequeñas reparaciones o montajes — nos encargamos de todo para mantener tu hogar en perfecto estado. Trabajamos de forma limpia, cuidadosa y dejamos cada espacio impecable. Si lo deseas, compramos todos los materiales y coordinamos todo el proceso. Recibirás actualizaciones frecuentes para que siempre sepas qué está ocurriendo.",
+                srv2_title: "Cuidado de la vivienda y llaves",
+                srv2_short: "Cuidamos tu hogar con cariño cuando estás lejos.",
+                srv2_long: "Cuidamos tu vivienda cuando no estás aquí — con fiabilidad, atención y mucho corazón. Aireamos, revisamos, regamos plantas, vaciamos el buzón y estamos allí inmediatamente después de una tormenta. Recibirás fotos para que siempre tengas la tranquilidad de que todo está bien. Tu llave está guardada con total seguridad.",
+                srv3_title: "Servicio de bienvenida",
+                srv3_short: "Preparamos todo de forma cálida y personal para que tú o tus huéspedes os sintáis en casa desde el primer momento.",
+                srv3_long: "Imagina llegar después de un viaje largo y encontrar todo perfectamente preparado. Productos frescos, bebidas frías, pan, flores y especialidades locales te esperan. La vivienda está aireada, limpia y acogedora. Si lo deseas, te recibimos a ti o a tus huéspedes personalmente.",
+                srv4_title: "Gestión de huéspedes",
+                srv4_short: "Recibimos a tus huéspedes con verdadera calidez y garantizamos una estancia agradable.",
+                srv4_long: "Tus huéspedes deben sentirse bienvenidos — y eso es exactamente lo que hacemos posible. Nos encargamos del check-in, check-out, entrega de llaves y explicación de la vivienda. Preparamos todo limpio, ordenado y con cariño. Nos ocupamos del cambio de ropa de cama, pequeñas reparaciones y estamos disponibles para cualquier duda.",
+                srv5_title: "Alquiler y compra de apartamentos vacacionales",
+                srv5_short: "¿Buscas un apartamento vacacional para alquilar o comprar? Te ayudamos a encontrar la propiedad ideal.",
+                srv5_long: "Ya sea para unas semanas de vacaciones o como inversión o refugio: conocemos el mercado, las propiedades y a la gente de la zona. Te mostramos ofertas adecuadas, te acompañamos a las visitas y te apoyamos con asesoramiento honesto y dedicación personal.",
+                srv6_title: "Cuidado de mascotas",
+                srv6_short: "Cuidamos de tus peluditos con amor y paciencia — como si fueran nuestros propios animales.",
+                srv6_long: "Las mascotas son familia — y así las tratamos. Les damos de comer, paseamos, jugamos, cuidamos y administramos medicación cuando es necesario. Recibirás fotos para que siempre sepas que tu compañero está feliz y seguro. Si lo deseas, tu mascota puede quedarse con nosotros en casa.",
+                props_heading: "Nuestros apartamentos vacacionales",
+                props_sub: "Una selección de propiedades para alquilar y comprar.",
+                prop_rent: "En alquiler",
+                prop_sale: "En venta",
+                prop_beds: "Dormitorios",
+                prop_size: "Superficie",
+                prop_price: "Precio",
+                prop_prev: "Imagen anterior",
+                prop_next: "Imagen siguiente",
+                prop_request: "Consultar",
+                reviews_heading: "Opiniones – Home & Heart",
+                rev1_title: "🐾 PetCare – Krystyna (Benahavís)",
+                rev1_text: "Tuve que viajar al extranjero durante diez días y no quería llevarme a mi querida perrita Tigi, que ya tiene once años — el viaje habría sido demasiado agotador para ella. Mi solicitud fue muy de última hora, pero Gabriella y Marco reaccionaron con una flexibilidad increíble, y estoy muy agradecida por ello. Recibieron a Tigi en su casa y cuidaron de ella como si fuera su propia mascota. Cuando regresé, mi perrita estaba tranquila, feliz y completamente equilibrada.",
+                rev2_title: "🏡 Gestión de huéspedes Airbnb – Peter (Duquesa Village)",
+                rev2_text: "Alquilo mi apartamento en Manilva a través de Airbnb y viajo mucho por trabajo. Por eso necesito a alguien absolutamente fiable, flexible con las necesidades de los huéspedes y que haga todo con corazón. Eso es exactamente lo que son Gabriella y Marco. Llevan meses gestionando mi alquiler vacacional y se ocupan de todo. Estoy increíblemente satisfecho y confío en ellos al 100%.",
+                rev3_title: "🎨 Servicio del hogar & Renovación – Judith (Sotogrande)",
+                rev3_text: "Necesitaba urgentemente una nueva capa de pintura para mi pequeño apartamento en Sotogrande — rápido, limpio y sin complicaciones. Gabriella y Marco aceptaron de inmediato y fueron extremadamente flexibles. Llegaron puntuales, trabajaron con cuidado y mucho más rápido de lo que esperaba. Un servicio como el que uno desearía encontrar en todas partes — amable, sencillo y con verdadero corazón.",
+                faq_heading: "FAQ – Preguntas frecuentes",
+                faq1_q: "¿Cómo funciona la entrega de llaves cuando no estás aquí?",
+                faq1_a: "Guardamos tu llave de repuesto con total seguridad. Para tu llegada, salida, huéspedes o técnicos, gestionamos la entrega de llaves personalmente y de forma fiable.",
+                faq2_q: "¿Qué ocurre en caso de emergencia (por ejemplo, daños por agua o tormenta)?",
+                faq2_a: "En una emergencia actuamos rápidamente. Tras una tormenta, revisamos tu vivienda de forma proactiva. Si hay daños urgentes, coordinamos inmediatamente a profesionales de confianza y te mantenemos informado en todo momento.",
+                faq3_q: "¿En qué zonas trabajáis?",
+                faq3_a: "Nuestra zona principal es Manilva y la Costa del Sol — desde Gibraltar hasta Marbella cubrimos toda la costa.",
+                faq4_q: "¿Cómo se facturan los servicios?",
+                faq4_a: "Ofrecemos paquetes flexibles para el cuidado continuo y facturación individual según el trabajo necesario. La transparencia es nuestra prioridad.",
+                contact_heading: "Contacto",
+                contact_sub: "Estamos deseando conocerte. Tu hogar, tu familia, tus huéspedes — en las mejores manos. Home & Heart — porque la confianza es una sensación.",
+                placeholder_name: "Tu nombre",
+                placeholder_email: "Tu correo electrónico",
+                placeholder_msg: "Tu mensaje...",
+                form_btn: "Enviar mensaje",
+                form_success: "¡Muchas gracias! Tu mensaje ha sido enviado con éxito.",
+                map_title: "Nuestra zona de trabajo: De Marbella a Gibraltar",
+                footer_text: "© 2026 Home & Heart – Marco Rausch. Todos los derechos reservados."
+            },
+
+            nl: {
+                holiday_wish: "Prettige kerstdagen en een gezond en gelukkig nieuwjaar namens Home &amp; Heart.",
+                nav_services: "Diensten",
+                nav_props: "Objecten",
+                nav_about: "Over ons",
+                nav_reviews: "Beoordelingen",
+                nav_faq: "FAQ",
+                nav_contact: "Contact",
+                hero_title: "Jouw Woning, <span>Onze Passie</span>",
+                hero_sub: "Jouw woning, jouw familie & jouw gasten — in de beste handen aan de Costa del Sol.",
+                hero_btn: "Neem contact op",
+                about_heading: "Over ons – Gabriella & Marco",
+                about_text1: "Er zijn plekken waar je je meteen thuis voelt. Voor ons is Manilva precies zo’n plek geworden. De zon, de zee, de mensen — en dat gevoel dat het leven hier net een beetje zoeter smaakt.",
+                about_text2: "Toen we hier aankwamen, wisten we niet dat we ooit “de goede buren” voor zoveel mensen zouden worden. Maar vandaag zijn we precies dat: Gabriella en Marco — twee mensen die zorgen, helpen, aanpakken en met hart en ziel voor jouw woning aan de Costa del Sol klaarstaan.",
+                story_title: "🌿 Ons verhaal",
+                story_text: "Ons verhaal is geen klassiek ondernemersverhaal. Er was geen businessplan, geen strategie. Er waren alleen wij — en de mensen om ons heen. Veel huiseigenaren reizen tussen landen, ontvangen gasten, renoveren of kunnen simpelweg niet altijd aanwezig zijn. En steeds opnieuw hoorden we dezelfde zin: “Ik heb iemand nodig die ik écht kan vertrouwen.” We begonnen met het helpen van vrienden, daarna buren, daarna hun vrienden — en op een gegeven moment werden kleine gunsten een echte service. Een service die uit het hart is ontstaan. En precies daarom werkt het zo goed.",
+                card1_title: "Betrouwbaarheid",
+                card1_text: "We behandelen jouw woning alsof het onze eigen woning is. We zijn punctueel, werken schoon en zijn altijd eenvoudig via WhatsApp bereikbaar.",
+                card2_title: "Passie",
+                card2_text: "We werken met hart — niet alleen met gereedschap. We nemen verantwoordelijkheid — niet alleen taken.",
+                gabriella_heading: "Gabriella – Het hart op de achtergrond",
+                gabriella_text1: "Gabriella is degene die een huis meteen “aanvoelt”. Ze ziet wat er moet gebeuren nog voordat iemand het uitspreekt. Met de zorg van een moeder kijkt ze naar huisdieren en gasten — en met de precisie van een perfectionist zorgt ze ervoor dat elke woning schoon, netjes en uitnodigend is. Ze spreekt meerdere talen en weet iedereen — ongeacht afkomst — meteen op hun gemak te stellen.",
+                marco_heading: "Marco – De man voor techniek & aanpakken",
+                marco_text1: "Marco is de rustige, betrouwbare rots in de branding. Hij repareert, monteert, schildert, controleert, organiseert — en heeft altijd oog voor detail. Na een storm is hij de eerste die ter plaatse is. Als er iets kapotgaat, vindt hij een oplossing. Wanneer gasten aankomen, verwelkomt hij hen met een glimlach die meteen vertrouwen geeft.",
+                services_heading: "Onze diensten",
+                srv1_title: "Huisservice & Renovatie",
+                srv1_short: "We zorgen met hart voor alles wat jouw woning mooier en veiliger maakt.",
+                srv1_long: "Of het nu gaat om een nieuwe verflaag of kleine reparaties — wij pakken alles aan om jouw woning in perfecte staat te houden. We werken schoon, zorgvuldig en laten elke ruimte brandschoon achter. Indien gewenst kopen we alle materialen en coördineren we het volledige proces. Je ontvangt regelmatige updates zodat je altijd weet wat er gebeurt.",
+                srv2_title: "Huiszorg & Sleutelbeheer",
+                srv2_short: "We zorgen liefdevol voor jouw woning wanneer je ver weg bent.",
+                srv2_long: "We zorgen voor jouw woning wanneer je niet aanwezig bent — betrouwbaar, aandachtig en met veel hart. We luchten kamers, controleren alles, geven planten water, legen de brievenbus en zijn direct ter plaatse na een storm. Je ontvangt foto-updates zodat je altijd weet dat alles in orde is. Jouw sleutel wordt bij ons absoluut veilig bewaard.",
+                srv3_title: "Welkomstservice",
+                srv3_short: "We bereiden alles warm en persoonlijk voor zodat jij of jouw gasten zich meteen thuis voelen.",
+                srv3_long: "Stel je voor: je komt na een lange reis aan en alles is al perfect voorbereid. Verse boodschappen, gekoelde drankjes, brood, bloemen en lokale specialiteiten staan voor je klaar. De woning is gelucht, schoon en uitnodigend. Indien gewenst verwelkomen we jou of jouw gasten persoonlijk.",
+                srv4_title: "Gastenbeheer",
+                srv4_short: "We verwelkomen jouw gasten met echte warmte en zorgen voor een heerlijke verblijfservaring.",
+                srv4_long: "Jouw gasten moeten zich welkom voelen — en precies daarvoor zorgen wij. We regelen check-in, check-out, sleuteloverdracht en uitleg. De woning wordt schoon, netjes en met liefde voorbereid. We verzorgen het linnengoed, kleine reparaties en zijn altijd bereikbaar voor vragen.",
+                srv5_title: "Vakantiewoning huren & kopen",
+                srv5_short: "Op zoek naar een vakantiewoning om te huren of te kopen? Wij helpen je de juiste woning te vinden.",
+                srv5_long: "Of het nu gaat om een paar weken vakantie of om een investering of toevluchtsoord: wij kennen de markt, de objecten en de mensen. Wij laten je passende aanbiedingen zien, begeleiden je bij bezichtigingen en ondersteunen je met eerlijk advies en persoonlijke inzet.",
+                srv6_title: "Huisdierenzorg",
+                srv6_short: "We zorgen met liefde en geduld voor jouw huisdieren — alsof het onze eigen dieren zijn.",
+                srv6_long: "Huisdieren zijn familie — en zo behandelen we ze ook. We voeren, wandelen, spelen, verzorgen en geven medicatie wanneer dat nodig is. Je ontvangt foto-updates zodat je altijd weet dat jouw dier gelukkig en veilig is. Indien gewenst kan jouw huisdier zelfs bij ons thuis verblijven.",
+                props_heading: "Onze vakantiewoningen",
+                props_sub: "Een selectie van objecten om te huren en te kopen.",
+                prop_rent: "Te huur",
+                prop_sale: "Te koop",
+                prop_beds: "Slaapkamers",
+                prop_size: "Woonoppervlakte",
+                prop_price: "Koopprijs",
+                prop_prev: "Vorige foto",
+                prop_next: "Volgende foto",
+                prop_request: "Aanvragen",
+                reviews_heading: "Reviews – Home & Heart",
+                rev1_title: "🐾 PetCare – Krystyna (Benahavís)",
+                rev1_text: "Ik moest tien dagen naar het buitenland reizen en wilde mijn lieve hond Tigi, die al elf jaar oud is, niet meenemen — de reis zou te zwaar voor haar zijn geweest. Mijn verzoek was heel last-minute, maar Gabriella en Marco reageerden ongelooflijk flexibel, en daar ben ik hen enorm dankbaar voor. Ze namen Tigi bij hen thuis op en zorgden voor haar alsof het hun eigen hond was. Toen ik terugkwam, was mijn hond rustig, blij en volledig ontspannen.",
+                rev2_title: "🏡 Airbnb Gastenservice – Peter (Duquesa Village)",
+                rev2_text: "Ik verhuur mijn appartement in Manilva via Airbnb en ben veel onderweg voor mijn werk. Daarom heb ik iemand nodig die absoluut betrouwbaar is, flexibel reageert op gastverzoeken en alles met hart doet. Dat zijn Gabriella en Marco. Ze beheren mijn short-stay verhuur al vele maanden en zorgen voor alles. Ik ben ongelooflijk tevreden en vertrouw hen volledig.",
+                rev3_title: "🎨 Huisservice & Renovatie – Judith (Sotogrande)",
+                rev3_text: "Ik had dringend een nieuwe verflaag nodig voor mijn kleine appartement in Sotogrande — snel, schoon en zonder gedoe. Gabriella en Marco zeiden meteen ja en waren extreem flexibel. Ze kwamen op tijd, werkten zorgvuldig en veel sneller dan ik had verwacht. Een service zoals je die overal zou willen — vriendelijk, eenvoudig en met echt hart.",
+                faq_heading: "FAQ – Veelgestelde vragen",
+                faq1_q: "Hoe werkt de sleuteloverdracht wanneer je weg bent?",
+                faq1_a: "We bewaren jouw reservesleutel volledig veilig. Voor jouw aankomst, vertrek, gasten of vakmensen verzorgen we de persoonlijke en betrouwbare overdracht ter plaatse.",
+                faq2_q: "Wat gebeurt er in noodgevallen (bijv. waterschade of stormschade)?",
+                faq2_a: "In een noodgeval handelen we snel. Na stormen controleren we jouw woning proactief. Bij urgente schade schakelen we direct betrouwbare vakmensen in en houden we je voortdurend op de hoogte.",
+                faq3_q: "In welke gebieden zijn jullie actief?",
+                faq3_a: "Onze hoofdregio is Manilva en de omliggende Costa del Sol — van Gibraltar tot Marbella bestrijken we de hele kustlijn.",
+                faq4_q: "Hoe worden de diensten gefactureerd?",
+                faq4_a: "We bieden flexibele pakketten voor doorlopende zorg en individuele facturatie op basis van de benodigde werkzaamheden. Transparantie staat bij ons voorop.",
+                contact_heading: "Contact",
+                contact_sub: "We kijken ernaar uit om jou te ontmoeten. Jouw woning, jouw familie, jouw gasten — bij ons in de beste handen. Home & Heart — omdat vertrouwen een gevoel is.",
+                placeholder_name: "Jouw naam",
+                placeholder_email: "Jouw e-mailadres",
+                placeholder_msg: "Jouw bericht...",
+                form_btn: "Bericht versturen",
+                form_success: "Hartelijk dank! Jouw bericht is succesvol verzonden.",
+                map_title: "Ons werkgebied: Van Marbella tot Gibraltar",
+                footer_text: "© 2026 Home & Heart – Marco Rausch. Alle rechten voorbehouden."
+            },
+
+            hu: {
+                holiday_wish: "Békés karácsonyt és egészségben, boldogságban gazdag új évet kíván a Home &amp; Heart.",
+                nav_services: "Szolgáltatások",
+                nav_props: "Ingatlanok",
+                nav_about: "Rólunk",
+                nav_reviews: "Vélemények",
+                nav_faq: "GYIK",
+                nav_contact: "Kapcsolat",
+                hero_title: "Az otthonod, <span>a szenvedélyünk</span>",
+                hero_sub: "Az otthonod, a családod és a vendégeid — a legjobb kezekben a Costa del Solon.",
+                hero_btn: "Lépj velünk kapcsolatba",
+                about_heading: "Rólunk – Gabriella & Marco",
+                about_text1: "Vannak helyek, ahol az ember az első pillanattól otthon érzi magát. Nekünk Manilva pontosan ilyen hely lett. A napfény, a tenger, az emberek — és az az érzés, hogy itt valahogy édesebb az élet.",
+                about_text2: "Amikor ideköltöztünk, nem tudtuk, hogy egyszer „a jó szomszédok” leszünk ennyi ember számára. Ma pontosan azok vagyunk: Gabriella és Marco — két ember, akik törődnek, segítenek, ott vannak, és szívvel-lélekkel vigyáznak az otthonodra a Costa del Solon.",
+                story_title: "🌿 A mi történetünk",
+                story_text: "A mi történetünk nem klasszikus vállalkozói történet. Nem volt üzleti terv, stratégia. Csak mi voltunk — és az emberek körülöttünk. Sok tulajdonos két ország között él, vendégeket fogad, felújít, vagy egyszerűen nem tud mindig jelen lenni. És újra meg újra ugyanazt a mondatot hallottuk: „Olyan valakit keresek, akiben tényleg megbízhatok.” Először barátoknak segítettünk, aztán szomszédoknak, majd a szomszédok barátainak — és egy idő után a kis szívességekből valódi szolgáltatás lett. Olyan szolgáltatás, ami szívből született. És éppen ezért működik ilyen jól.",
+                card1_title: "Miért bízhatsz bennünk",
+                card1_text: "Úgy vigyázunk az otthonodra, mintha a sajátunk lenne. Pontosak vagyunk, tisztán dolgozunk és mindig elérhetőek vagyunk.",
+                card2_title: "Szenvedély",
+                card2_text: "Szívvel dolgozunk — nem csak szerszámokkal. Felelősséget vállalunk — nem csak feladatokat.",
+                gabriella_heading: "Gabriella – A szív a háttérben",
+                gabriella_text1: "Gabriella az, aki egy otthont azonnal „érez”. Tudja, mire van szükség, mielőtt bárki kimondaná. Anyai gondoskodással figyel a háziállatokra és a vendégekre — és tökéletes alapossággal gondoskodik arról, hogy minden ingatlan tiszta, rendezett és hívogató legyen. Több nyelven beszél, és természetes tehetsége van ahhoz, hogy bárki azonnal otthon érezze magát — bárhonnan is érkezzen.",
+                marco_heading: "Marco – A technika és a gyakorlati munka embere",
+                marco_text1: "Marco a nyugodt, megbízható „szikla”, akire mindig lehet számítani. Szerel, javít, fest, ellenőriz, szervez — és mindig figyel a részletekre. Vihar után ő az első, aki a helyszínen van. Ha valami elromlik, megoldást talál. Amikor vendégek érkeznek, olyan mosollyal fogadja őket, ami azonnal bizalmat teremt.",
+                services_heading: "Szolgáltatásaink",
+                srv1_title: "Otthonszerviz & Felújítás",
+                srv1_short: "Szívvel gondoskodunk mindenről, ami szebbé és biztonságosabbá teszi az otthonodat.",
+                srv1_long: "Legyen szó friss festésről, kisebb javításokról, szerelésekről — mindent elvégzünk, hogy az otthonod mindig tökéletes állapotban legyen. Tisztán, precízen dolgozunk, és minden helyiséget rendben hagyunk magunk után. Kérésre beszerezzük az összes szükséges anyagot, és koordináljuk a teljes folyamatot. Rendszeres frissítéseket küldünk, hogy mindig tudd, mi történik.",
+                srv2_title: "Otthonfelügyelet & Kulcskezelés",
+                srv2_short: "Szeretettel vigyázunk az otthonodra, amikor távol vagy.",
+                srv2_long: "Gondoskodunk az otthonodról, amikor nem vagy itt — megbízhatóan, figyelmesen és sok szívvel. Szellőztetünk, ellenőrzünk, növényeket öntözünk, ürítjük a postaládát, és vihar után azonnal a helyszínen vagyunk. Fotókat küldünk, hogy mindig biztos lehess benne, minden rendben van. A kulcsod nálunk teljes biztonságban van.",
+                srv3_title: "Üdvözlő szolgáltatás",
+                srv3_short: "Szeretettel és személyesen készítünk elő mindent, hogy te vagy a vendégeid azonnal otthon érezzétek magatokat.",
+                srv3_long: "Képzeld el, hogy egy hosszú utazás után úgy érkezel meg, hogy minden tökéletesen elő van készítve. Friss élelmiszerek, hűtött italok, kenyér, virágok és helyi finomságok várnak rád. Az ingatlan szellőztetve, tisztán és hívogatóan fogad. Kérésre személyesen üdvözlünk téged vagy a vendégeidet.",
+                srv4_title: "Vendégmenedzsment",
+                srv4_short: "Igazi melegséggel fogadjuk a vendégeidet, és gondoskodunk a kellemes tartózkodásról.",
+                srv4_long: "A vendégeidnek érezniük kell, hogy szívesen látják őket — és mi pontosan ezt biztosítjuk. Elintézzük a check-int, check-outot, a kulcsátadást és a tájékoztatást. Az ingatlant tisztán, rendezetten és szeretettel készítjük elő. Gondoskodunk az ágyneműcseréről, kisebb javításokról, és bármikor elérhetőek vagyunk kérdések esetén.",
+                srv5_title: "Nyaralólakás bérlés & vásárlás",
+                srv5_short: "Nyaralólakást keresel bérlésre vagy vásárlásra? Segítünk megtalálni a megfelelő ingatlant.",
+                srv5_long: "Akár néhány hetes nyaralásról, akár befektetésről vagy visszavonulási helyről van szó: ismerjük a piacot, az ingatlanokat és az embereket. Megmutatjuk a megfelelő ajánlatokat, elkísérünk a megtekintésekre, és őszinte tanáccsal, személyes elkötelezettséggel segítünk.",
+                srv6_title: "Háziállat-gondozás",
+                srv6_short: "Szeretettel és türelemmel gondoskodunk a kedvenceidről — mintha a sajátjaink lennének.",
+                srv6_long: "A háziállatok családtagok — és mi pontosan így bánunk velük. Etetünk, sétáltatunk, játszunk, gondozunk, és szükség esetén gyógyszert is adunk. Fotókat küldünk, hogy mindig tudd, a kis társad boldog és biztonságban van. Kérésre nálunk is megszállhat a kedvenced.",
+                props_heading: "Nyaralóink",
+                props_sub: "Válogatott ingatlanok bérlésre és vásárlásra.",
+                prop_rent: "Kiadó",
+                prop_sale: "Eladó",
+                prop_beds: "Hálószoba",
+                prop_size: "Alapterület",
+                prop_price: "Vételár",
+                prop_prev: "Előző kép",
+                prop_next: "Következő kép",
+                prop_request: "Érdeklődés",
+                reviews_heading: "Vélemények – Home & Heart",
+                rev1_title: "🐾 PetCare – Krystyna (Benahavís)",
+                rev1_text: "Tíz napra külföldre kellett utaznom, és nem akartam magammal vinni a tizenegy éves kutyámat, Tigít — az út túl megterhelő lett volna neki. A kérésem nagyon last minute volt, de Gabriella és Marco hihetetlenül rugalmasan reagáltak, amiért nagyon hálás vagyok. Tigít befogadták az otthonukba, és úgy gondoskodtak róla, mintha a saját kutyájuk lenne. Amikor visszatértem, a kutyám nyugodt, boldog és kiegyensúlyozott volt.",
+                rev2_title: "🏡 Airbnb vendégmenedzsment – Peter (Duquesa Village)",
+                rev2_text: "Manilvai lakásomat Airbnb-n adom ki, és sokat utazom munka miatt. Ezért olyan valakire van szükségem, aki teljesen megbízható, rugalmas a vendégek igényeivel, és mindent szívvel csinál. Gabriella és Marco pontosan ilyenek. Már hónapok óta ők kezelik a rövid távú kiadásomat, és mindent elintéznek. Hihetetlenül elégedett vagyok, és 100%-ban megbízom bennük.",
+                rev3_title: "🎨 Otthonszerviz & Felújítás – Judith (Sotogrande)",
+                rev3_text: "Sürgősen szükségem volt egy friss festésre a kis sotograndei lakásomban — gyorsan, tisztán, komplikációk nélkül. Gabriella és Marco azonnal igent mondtak, és nagyon rugalmasak voltak. Pontosan, precízen és sokkal gyorsabban dolgoztak, mint vártam. Olyan szolgáltatás, amit bárhol szívesen látnék — kedves, egyszerű és tele van szívvel.",
+                faq_heading: "Gyakran ismételt kérdések",
+                faq1_q: "Hogyan működik a kulcsátadás, amikor nem vagy itt?",
+                faq1_a: "A tartalék kulcsodat teljes biztonságban őrizzük. Érkezéskor, távozáskor, vendégek vagy szakemberek esetén személyesen és megbízhatóan adjuk át a kulcsot.",
+                faq2_q: "Mi történik vészhelyzetben (pl. vízkár vagy viharkár)?",
+                faq2_a: "Vészhelyzetben gyorsan cselekszünk. Vihar után proaktívan ellenőrizzük az ingatlant. Sürgős károk esetén azonnal megbízható szakembereket hívunk, és folyamatosan tájékoztatunk.",
+                faq3_q: "Mely területeken dolgoztok?",
+                faq3_a: "Fő területünk Manilva és a Costa del Sol környéke — Gibraltártól egészen Marbellaig az egész tengerpartot lefedjük.",
+                faq4_q: "Hogyan történik a szolgáltatások elszámolása?",
+                faq4_a: "Rugalmas csomagokat kínálunk a folyamatos gondoskodáshoz, valamint egyedi elszámolást az elvégzett munka alapján. A teljes átláthatóság számunkra alapérték.",
+                contact_heading: "Kapcsolat",
+                contact_sub: "Alig várjuk, hogy megismerjünk. Az otthonod, a családod, a vendégeid — nálunk a legjobb kezekben vannak. Home & Heart — mert a bizalom egy érzés.",
+                placeholder_name: "A neved",
+                placeholder_email: "Az e-mail címed",
+                placeholder_msg: "Az üzeneted...",
+                form_btn: "Üzenet küldése",
+                form_success: "Köszönjük! Az üzenetedet sikeresen elküldtük.",
+                map_title: "Működési területünk: Marbellától Gibraltárig",
+                footer_text: "© 2026 Home & Heart – Marco Rausch. Minden jog fenntartva."
+            }
+        };
+
+        /* ===== FERIENWOHNUNGEN ===== */
+        /* Bilder: wohnungN-1.jpg bis wohnungN-10.jpg, Reihenfolge wie in "rooms".
+           Nummern: 1 = CasaJoePapa, 2 = Casa Laguna, 5 und 6 = Verkauf Teneriffa */
+        const roomNames = {
+            de: { living: 'Wohnzimmer', kitchen: 'Küche', bed: 'Schlafzimmer', bed2: 'Schlafzimmer 2', bed3: 'Schlafzimmer 3', bath: 'Bad', balcony: 'Balkon', terrace: 'Terrasse', roof: 'Dachterrasse', view: 'Aussicht', pool: 'Pool', pool2: 'Pool 2', garden: 'Garten', entrance: 'Eingang', parking: 'Stellplatz', garage: 'Tiefgarage', detail: 'Detail', work: 'Arbeitsplatz' },
+            en: { living: 'Living room', kitchen: 'Kitchen', bed: 'Bedroom', bed2: 'Bedroom 2', bed3: 'Bedroom 3', bath: 'Bathroom', balcony: 'Balcony', terrace: 'Terrace', roof: 'Roof terrace', view: 'View', pool: 'Pool', pool2: 'Pool 2', garden: 'Garden', entrance: 'Entrance', parking: 'Parking space', garage: 'Underground parking', detail: 'Detail', work: 'Workspace' },
+            es: { living: 'Salón', kitchen: 'Cocina', bed: 'Dormitorio', bed2: 'Dormitorio 2', bed3: 'Dormitorio 3', bath: 'Baño', balcony: 'Balcón', terrace: 'Terraza', roof: 'Terraza en la azotea', view: 'Vistas', pool: 'Piscina', pool2: 'Piscina 2', garden: 'Jardín', entrance: 'Entrada', parking: 'Plaza de aparcamiento', garage: 'Plaza de garaje', detail: 'Detalle', work: 'Zona de trabajo' },
+            nl: { living: 'Woonkamer', kitchen: 'Keuken', bed: 'Slaapkamer', bed2: 'Slaapkamer 2', bed3: 'Slaapkamer 3', bath: 'Badkamer', balcony: 'Balkon', terrace: 'Terras', roof: 'Dakterras', view: 'Uitzicht', pool: 'Zwembad', pool2: 'Zwembad 2', garden: 'Tuin', entrance: 'Entree', parking: 'Parkeerplaats', garage: 'Ondergrondse parkeerplaats', detail: 'Detail', work: 'Werkplek' },
+            hu: { living: 'Nappali', kitchen: 'Konyha', bed: 'Hálószoba', bed2: '2. hálószoba', bed3: '3. hálószoba', bath: 'Fürdőszoba', balcony: 'Erkély', terrace: 'Terasz', roof: 'Tetőterasz', view: 'Kilátás', pool: 'Medence', pool2: '2. medence', garden: 'Kert', entrance: 'Bejárat', parking: 'Parkoló', garage: 'Mélygarázs', detail: 'Részlet', work: 'Munkasarok' }
+        };
+
+        const properties = [
+            {
+                id: 'p1', num: 1, type: 'rent', logo: 'JoePapaLogo.jpeg', beds: 2, sqm: null, price: null,
+                rooms: ['living', 'kitchen', 'bed', 'bed2', 'bath', 'balcony', 'view'],
+                text: {
+                    de: {
+                        t: 'CasaJoePapa',
+                        tag: 'Ihr perfekter Rückzugsort',
+                        d: 'Casa Joepapa ist eine sorgfältig gestaltete Wohnung mit zwei Schlafzimmern <a href="https://maps.app.goo.gl/NPB7jfqhVFSTtaKr6" target="_blank" rel="noopener">in Manilva, an der wunderschönen Costa del Sol</a>, die mit Komfort, Einfachheit und einem echten Gefühl von zu Hause geschaffen wurde. Mit seinen praktischen Smart-Home-Funktionen und der entspannten Atmosphäre ist es ein einfacher Ort, um sich niederzulassen, zu entspannen und Ihren Aufenthalt zu genießen – egal, ob Sie hier für das Meer, die Golfplätze oder die nahe gelegenen Berge sind. Wenn dies nach Ihrer Art von Urlaub an der Costa del Sol klingt, <a href="#contact">setzen Sie sich gerne mit uns in Verbindung</a>, um Ihren Aufenthalt zu planen – wir freuen uns, Sie begrüßen zu dürfen.',
+                        a: ['WLAN', 'Smart-Home-Funktionen', 'Klimaanlage', 'Voll ausgestattete Küche']
+                    },
+                    en: {
+                        t: 'CasaJoePapa',
+                        tag: 'Your perfect retreat',
+                        d: 'CasaJoePapa is a carefully designed apartment with two bedrooms <a href="https://maps.app.goo.gl/NPB7jfqhVFSTtaKr6" target="_blank" rel="noopener">in Manilva, on the beautiful Costa del Sol</a>, created for comfort, simplicity and a true sense of home. With its practical smart-home features and relaxed atmosphere, it is an easy place to settle in, unwind and enjoy your stay – whether you are here for the sea, the golf courses or the nearby mountains. If this sounds like your kind of Costa del Sol holiday, <a href="#contact">get in touch with us to plan your stay</a> – we look forward to welcoming you.',
+                        a: ['Wi-Fi', 'Smart-home features', 'Air conditioning', 'Fully equipped kitchen']
+                    },
+                    es: {
+                        t: 'CasaJoePapa',
+                        tag: 'Su refugio perfecto',
+                        d: 'CasaJoePapa es un apartamento cuidadosamente diseñado con dos dormitorios <a href="https://maps.app.goo.gl/NPB7jfqhVFSTtaKr6" target="_blank" rel="noopener">en Manilva, en la hermosa Costa del Sol</a>, creado para ofrecer comodidad, sencillez y una verdadera sensación de hogar. Con sus prácticas funciones de domótica y su ambiente relajado, es un lugar ideal para instalarse, descansar y disfrutar de la estancia, ya sea por el mar, los campos de golf o las montañas cercanas. Si esto encaja con su idea de unas vacaciones en la Costa del Sol, <a href="#contact">póngase en contacto con nosotros para planificar su estancia</a>; nos encantará recibirle.',
+                        a: ['Wi-Fi', 'Domótica', 'Aire acondicionado', 'Cocina totalmente equipada']
+                    },
+                    nl: {
+                        t: 'CasaJoePapa',
+                        tag: 'Jouw perfecte toevluchtsoord',
+                        d: 'CasaJoePapa is een zorgvuldig ingericht appartement met twee slaapkamers <a href="https://maps.app.goo.gl/NPB7jfqhVFSTtaKr6" target="_blank" rel="noopener">in Manilva, aan de prachtige Costa del Sol</a>, gemaakt voor comfort, eenvoud en een echt thuisgevoel. Met de praktische smart-homefuncties en de ontspannen sfeer is het een plek om rustig aan te komen, te ontspannen en van je verblijf te genieten – of je nu komt voor de zee, de golfbanen of de nabije bergen. Als dit past bij jouw vorm van vakantie aan de Costa del Sol, <a href="#contact">neem dan gerust contact met ons op om je verblijf te plannen</a> – we kijken ernaar uit je te verwelkomen.',
+                        a: ['Wifi', 'Smart-homefuncties', 'Airconditioning', 'Volledig ingerichte keuken']
+                    },
+                    hu: {
+                        t: 'CasaJoePapa',
+                        tag: 'Az Ön tökéletes menedéke',
+                        d: 'A CasaJoePapa gondosan kialakított, két hálószobás lakás <a href="https://maps.app.goo.gl/NPB7jfqhVFSTtaKr6" target="_blank" rel="noopener">Manilvában, a gyönyörű Costa del Solon</a>, amelyet kényelemre, egyszerűségre és az otthon valódi érzésére terveztek. Praktikus okosotthon-funkcióival és nyugodt hangulatával könnyű megérkezni, pihenni és élvezni a tartózkodást – akár a tengerért, a golfpályákért vagy a közeli hegyekért érkezik. Ha ez illik a Costa del Solon töltött nyaralásról alkotott elképzeléséhez, <a href="#contact">vegye fel velünk a kapcsolatot, és tervezzük meg az itt-tartózkodását</a> – örömmel fogadjuk.',
+                        a: ['WiFi', 'Okosotthon-funkciók', 'Klíma', 'Felszerelt konyha']
+                    }
+                }
+            },
+            {
+                id: 'p2', num: 2, type: 'rent', logo: 'CasaLagunaLogo.jpeg', beds: 2, sqm: null, price: null,
+                rooms: ['living', 'kitchen', 'bed', 'bed2', 'bath', 'terrace', 'pool'],
+                text: {
+                    de: {
+                        t: 'Casa Laguna',
+                        tag: 'Entspannen in Casares – mit zwei Pools und allem, was Sie brauchen',
+                        d: 'Die voll ausgestattete Ferienwohnung „Casa Laguna“ wartet auf Sie: Zwei Tiefgaragenplätze sind inklusive, ebenso die Nutzung der beiden Pools mit Liegen und Sonnenschirmen. Die Wohnung liegt in Casares an der Costa del Sol. Vom Flughafen Málaga sind es nur 50 Minuten Fahrzeit auf der AP-7, nach Marbella 57 km und zur englischen Enklave Gibraltar 30 km. Hier erwartet Sie die perfekte Mischung aus Sonne, Erholung und Entdeckungslust – ein Ort, an dem Sie gern länger bleiben.',
+                        a: ['WLAN', 'Voll ausgestattet', '2 Pools inkl. Liegen & Schirme', '2 Tiefgaragenplätze']
+                    },
+                    en: {
+                        t: 'Casa Laguna',
+                        tag: 'Relax in Casares – with two pools and everything you need',
+                        d: 'The fully equipped holiday apartment “Casa Laguna” is waiting for you. Two underground parking spaces are included, as is use of both pools with sun loungers and parasols. Located in Casares on the Costa del Sol, it is just 50 minutes by car from Málaga Airport via the AP-7. Marbella is 57 km away, and the English enclave of Gibraltar is 30 km. The perfect mix of sun, relaxation and discovery – a place where you will want to stay longer.',
+                        a: ['Wi-Fi', 'Fully equipped', '2 pools incl. sun loungers & parasols', '2 underground parking spaces']
+                    },
+                    es: {
+                        t: 'Casa Laguna',
+                        tag: 'Relájese en Casares, con dos piscinas y todo lo que necesita',
+                        d: 'El apartamento vacacional totalmente equipado «Casa Laguna» le espera. Incluye dos plazas de garaje subterráneo y el uso de ambas piscinas, con tumbonas y sombrillas. Situado en Casares, en la Costa del Sol, está a solo 50 minutos en coche del aeropuerto de Málaga por la AP-7. Marbella queda a 57 km y la enclave británica de Gibraltar a 30 km. La combinación perfecta de sol, descanso y descubrimiento: un lugar donde querrá quedarse más tiempo.',
+                        a: ['Wi-Fi', 'Totalmente equipado', '2 piscinas con tumbonas y sombrillas', '2 plazas de garaje']
+                    },
+                    nl: {
+                        t: 'Casa Laguna',
+                        tag: 'Ontspan in Casares – met twee zwembaden en alles wat je nodig hebt',
+                        d: 'Het volledig ingerichte vakantieappartement „Casa Laguna“ wacht op jou. Twee ondergrondse parkeerplaatsen zijn inbegrepen, net als het gebruik van beide zwembaden met ligbedden en parasols. De woning ligt in Casares aan de Costa del Sol en is via de AP-7 slechts 50 minuten rijden van de luchthaven van Málaga. Marbella ligt 57 km verderop en de Engelse enclave Gibraltar 30 km. Een perfecte mix van zon, ontspanning en ontdekken – een plek waar je graag langer blijft.',
+                        a: ['Wifi', 'Volledig ingericht', '2 zwembaden incl. ligbedden & parasols', '2 ondergrondse parkeerplaatsen']
+                    },
+                    hu: {
+                        t: 'Casa Laguna',
+                        tag: 'Pihenés Casaresben – két medencével és mindennel, amire szükséged van',
+                        d: 'A teljesen berendezett „Casa Laguna” nyaralólakás vár rád. Két mélygarázs-parkolóhely, valamint mindkét medence használata napozóágyakkal és napernyőkkel szintén benne van. A Costa del Solon fekvő Casaresben található, az AP-7-es autópályán mindössze 50 perc autóútra a málagai repülőtértől. Marbella 57 km, a brit enklávé, Gibraltár pedig 30 km távolságra van. A nap, a pihenés és a felfedezés tökéletes keveréke – olyan hely, ahol szívesen maradnál tovább.',
+                        a: ['WiFi', 'Teljesen felszerelt', '2 medence napozóággyal és napernyővel', '2 mélygarázs-parkolóhely']
+                    }
+                }
+            },
+            {
+                id: 'p5', num: 5, type: 'sale', beds: null, sqm: 53, price: '169.900 €',
+                rooms: ['living', 'kitchen', 'bed', 'bath', 'terrace', 'view', 'pool', 'parking', 'entrance', 'detail'],
+                text: {
+                    de: {
+                        t: 'Renoviertes Apartment in Golf del Sur, Teneriffa',
+                        tag: '8 m² Terrasse mit Golfblick & Anlage mit drei Pools',
+                        d: 'Lastenfreies, renoviertes Apartment im beliebten Golf del Sur im Süden Teneriffas, unweit des Flughafens Süd (TFS). Mit 8 m² Terrasse zum Golfplatz, Klimaanlage/Wärmepumpe, Parkplatz und Anlage mit drei Pools – Strand und Marina sind nur wenige hundert Meter entfernt. Ein separates Schlafzimmer lässt sich bei Bedarf leicht per Trockenbauwand ergänzen. Ideal als Feriendomizil, Zuhause oder Investment. Kontakt per Messenger oder Telefon: +34 677 941 445.',
+                        a: ['8 m² Terrasse', 'Klimaanlage & Wärmepumpe', '3 Pools', 'Parkplatz']
+                    },
+                    en: {
+                        t: 'Renovated Apartment in Golf del Sur, Tenerife',
+                        tag: '8 m² terrace with golf views & gated community with three pools',
+                        d: 'Debt-free, renovated apartment in popular Golf del Sur in southern Tenerife, near South Airport (TFS). Features an 8 m² terrace overlooking the golf course, air conditioning/heat pump, parking and three pools, just a few hundred metres from the marina and coast. A separate bedroom can easily be added with a drywall partition. Ideal as a holiday home, residence or investment. Contact via Messenger or phone: +34 677 941 445.',
+                        a: ['8 m² terrace', 'A/C & heat pump', '3 pools', 'Parking']
+                    },
+                    es: {
+                        t: 'Apartamento renovado en Golf del Sur, Tenerife',
+                        tag: 'Terraza de 8 m² con vistas al golf y complejo con tres piscinas',
+                        d: 'Apartamento renovado y libre de cargas en Golf del Sur, al sur de Tenerife y cerca del aeropuerto sur (TFS). Cuenta con terraza de 8 m² hacia el campo de golf, climatización/bomba de calor, aparcamiento y tres piscinas, a pocos cientos de metros de la marina y la costa. Permite añadir fácilmente un dormitorio independiente con un tabique de pladur. Ideal como vivienda, segunda residencia o inversión. Contacto por Messenger o teléfono: +34 677 941 445.',
+                        a: ['Terraza de 8 m²', 'A/A y bomba de calor', '3 piscinas', 'Aparcamiento']
+                    },
+                    nl: {
+                        t: 'Gerenoveerd appartement in Golf del Sur, Tenerife',
+                        tag: '8 m² terras met golfzicht & complex met drie zwembaden',
+                        d: 'Lastenvrij, gerenoveerd appartement in het populaire Golf del Sur in het zuiden van Tenerife, nabij luchthaven Zuid (TFS). Met 8 m² terras met uitzicht op de golfbaan, airconditioning/warmtepomp, parkeerplaats en drie zwembaden, op slechts enkele honderden meters van de marina en kust. Een aparte slaapkamer is eenvoudig te realiseren met een gipsplaatwand. Ideaal als vakantiewoning, thuisbasis of investering. Contact via Messenger of telefoon: +34 677 941 445.',
+                        a: ['8 m² terras', 'Airco & warmtepomp', '3 zwembaden', 'Parkeerplaats']
+                    },
+                    hu: {
+                        t: 'Felújított apartman Golf del Surban, Tenerifén',
+                        tag: '8 m²-es terasz golfkilátással és hárommedencés társasház',
+                        d: 'Tehermentes, felújított apartman Dél-Tenerifén, a népszerű Golf del Sur városrészben, a déli repülőtér (TFS) közelében. 8 m²-es terasszal a golfpálya irányába, klímával/hőszivattyúval, parkolóval és három medencével; a kikötő és a part mindössze pár száz méterre van. Igény esetén gipszkarton fallal könnyen külön hálószoba alakítható ki. Nyaralónak, otthonnak vagy befektetésnek is ideális. Elérhetőség Messengeren vagy telefonon: +34 677 941 445.',
+                        a: ['8 m²-es terasz', 'Klíma & hőszivattyú', '3 medence', 'Parkoló']
+                    }
+                }
+            }
+        ];
+
+        const sliderState = {};
+        let currentLang = 'de';
+
+        /* ===== RENDER FERIENWOHNUNGEN ===== */
+        function renderProperties(lang) {
+            const L = translations[lang];
+            const R = roomNames[lang];
+            const grid = document.getElementById('propGrid');
+            if (!grid) return;
+
+            grid.innerHTML = properties.map(function (p) {
+                const tx = p.text[lang];
+                const idx = sliderState[p.id] || 0;
+                const total = p.rooms.length;
+                const typeLabel = p.type === 'sale' ? L.prop_sale : L.prop_rent;
+
+                // Chips: Schlafzimmer, Fläche, Preis, Annehmlichkeiten (immer sichtbar)
+                const chips = [];
+                if (p.beds) chips.push(p.beds + ' ' + L.prop_beds);
+                if (p.sqm) chips.push(p.sqm + ' m²');
+                if (p.price) chips.push(L.prop_price + ': ' + p.price);
+                (tx.a || []).forEach(function (a) { chips.push(a); });
+
+                const slides = p.rooms.map(function (room, si) {
+                    const roomName = R[room];
+                    const src = 'wohnung' + p.num + '-' + (si + 1) + '.jpg';
+                    return '<figure class="prop-slide' + (si === idx ? ' active' : '') + '">' +
+                        '<img src="' + src + '" alt="' + tx.t + ' – ' + roomName + '" data-id="' + p.id + '">' +
+                        '<figcaption class="prop-room">' + roomName + '</figcaption>' +
+                    '</figure>';
+                }).join('');
+
+                const logo = p.logo ? '<img src="' + p.logo + '" alt="' + tx.t + '" class="prop-logo">' : '';
+
+                return '<div class="prop-card">' +
+                    '<div class="prop-media">' +
+                        slides +
+                        '<button class="prop-arrow prev" data-id="' + p.id + '" data-dir="-1" aria-label="' + L.prop_prev + '">‹</button>' +
+                        '<button class="prop-arrow next" data-id="' + p.id + '" data-dir="1" aria-label="' + L.prop_next + '">›</button>' +
+                        '<span class="prop-counter">' + (idx + 1) + ' / ' + total + '</span>' +
+                    '</div>' +
+                    '<div class="prop-body">' +
+                        '<span class="prop-badge">' + typeLabel + '</span>' +
+                        '<div class="prop-title-row">' + logo + '<h3>' + tx.t + '</h3></div>' +
+                        (tx.tag ? '<p class="prop-tagline">' + tx.tag + '</p>' : '') +
+                        '<p class="prop-desc">' + tx.d + '</p>' +
+                        '<div class="prop-chips">' +
+                            chips.map(function (c) { return '<span class="prop-chip">' + c + '</span>'; }).join('') +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="prop-footer">' +
+                        '<a href="#contact" class="btn prop-request">' + L.prop_request + '</a>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        /* ===== SERVICE-KARTEN GLEICH HOCH ===== */
+        /* Misst die größte Titel- und Texthöhe und setzt sie bei allen Karten.
+           Die Texte selbst bleiben unverändert. */
+        function equalizeServiceCards() {
+            const cards = document.querySelectorAll('.service-grid .card');
+            if (!cards.length) return;
+
+            let maxTitle = 0;
+            let maxText = 0;
+
+            cards.forEach(function (card) {
+                const h = card.querySelector('.card-content-inner h3');
+                const p = card.querySelector('.card-content-inner > p');
+                h.style.minHeight = '';
+                p.style.minHeight = '';
+            });
+
+            cards.forEach(function (card) {
+                const h = card.querySelector('.card-content-inner h3');
+                const p = card.querySelector('.card-content-inner > p');
+                maxTitle = Math.max(maxTitle, h.offsetHeight);
+                maxText = Math.max(maxText, p.offsetHeight);
+            });
+
+            cards.forEach(function (card) {
+                card.querySelector('.card-content-inner h3').style.minHeight = maxTitle + 'px';
+                card.querySelector('.card-content-inner > p').style.minHeight = maxText + 'px';
+            });
+        }
+
+        /* ===== FUNKTIONEN ===== */
+        function changeLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+            currentLang = lang;
+
+            document.querySelectorAll('[data-key]').forEach(function (elem) {
+                const key = elem.getAttribute('data-key');
+                if (t[key] !== undefined) {
+                    elem.innerHTML = t[key];
+                }
+            });
+
+            const inputName = document.getElementById('inputName');
+            const inputEmail = document.getElementById('inputEmail');
+            const inputMsg = document.getElementById('inputMsg');
+            if (inputName && t.placeholder_name) inputName.placeholder = t.placeholder_name;
+            if (inputEmail && t.placeholder_email) inputEmail.placeholder = t.placeholder_email;
+            if (inputMsg && t.placeholder_msg) inputMsg.placeholder = t.placeholder_msg;
+
+            document.querySelectorAll('.lang-flags a').forEach(function (a) {
+                a.classList.remove('active-lang');
+            });
+            const activeLink = document.getElementById('lang-' + lang);
+            if (activeLink) activeLink.classList.add('active-lang');
+
+            document.documentElement.lang = lang;
+
+            renderProperties(lang);
+            equalizeServiceCards();
+
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu) navMenu.classList.remove('active');
+        }
+
+        /* ===== INITIALISIERUNG ===== */
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Sprachflaggen
+            document.querySelectorAll('.lang-flags a').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    changeLanguage(link.getAttribute('data-lang'));
+                });
+            });
+
+            // Burger-Menü
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function () {
+                    navMenu.classList.toggle('active');
+                });
+                navMenu.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        navMenu.classList.remove('active');
+                    });
+                });
+            }
+
+            // Lightbox für Ferienwohnungen
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+            const lightboxNext = document.getElementById('lightboxNext');
+            let lightboxPropId = null;
+
+            function updateLightbox() {
+                if (!lightboxPropId || !lightbox || !lightboxImg) return;
+                const prop = properties.find(function (p) { return p.id === lightboxPropId; });
+                if (!prop) return;
+                const idx = sliderState[lightboxPropId] || 0;
+                const total = prop.rooms.length;
+                const roomKey = prop.rooms[idx];
+                const roomName = roomNames[currentLang][roomKey];
+                const title = prop.text[currentLang].t;
+                const src = 'wohnung' + prop.num + '-' + (idx + 1) + '.jpg';
+
+                lightboxImg.src = src;
+                lightboxImg.alt = prop.type === 'sale' ? title : (title + ' – ' + roomName);
+                if (lightboxCaption) {
+                    lightboxCaption.textContent = prop.type === 'sale'
+                        ? title
+                        : (title + ' – ' + roomName + ' (' + (idx + 1) + ' / ' + total + ')');
+                }
+                if (lightboxPrev) lightboxPrev.setAttribute('aria-label', translations[currentLang].prop_prev);
+                if (lightboxNext) lightboxNext.setAttribute('aria-label', translations[currentLang].prop_next);
+            }
+
+            function openLightbox(id) {
+                if (!lightbox) return;
+                lightboxPropId = id;
+                updateLightbox();
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeLightbox() {
+                if (!lightbox || !lightboxImg) return;
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                lightboxImg.src = '';
+                lightboxPropId = null;
+            }
+
+            function stepLightbox(dir) {
+                if (!lightboxPropId) return;
+                const prop = properties.find(function (p) { return p.id === lightboxPropId; });
+                if (!prop) return;
+                const current = sliderState[lightboxPropId] || 0;
+                const total = prop.rooms.length;
+                sliderState[lightboxPropId] = (current + dir + total) % total;
+                renderProperties(currentLang);
+                updateLightbox();
+            }
+
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightboxPrev) lightboxPrev.addEventListener('click', function (e) { e.stopPropagation(); stepLightbox(-1); });
+            if (lightboxNext) lightboxNext.addEventListener('click', function (e) { e.stopPropagation(); stepLightbox(1); });
+
+            if (lightbox) {
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target === lightbox) {
+                        closeLightbox();
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (!lightbox || !lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') stepLightbox(-1);
+                if (e.key === 'ArrowRight') stepLightbox(1);
+            });
+
+            // Ferienwohnungen: Pfeile links/rechts, Touch-Wischen oder Klick auf Bild für Lightbox
+            const propGrid = document.getElementById('propGrid');
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchMoved = false;
+
+            if (propGrid) {
+                propGrid.addEventListener('touchstart', function (e) {
+                    if (!e.touches || e.touches.length !== 1) return;
+                    const media = e.target.closest('.prop-media');
+                    if (!media) return;
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                    touchMoved = false;
+                }, { passive: true });
+
+                propGrid.addEventListener('touchmove', function (e) {
+                    if (!e.touches || e.touches.length !== 1) return;
+                    const dx = e.touches[0].clientX - touchStartX;
+                    const dy = e.touches[0].clientY - touchStartY;
+                    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+                        touchMoved = true;
+                    }
+                }, { passive: true });
+
+                propGrid.addEventListener('touchend', function (e) {
+                    const media = e.target.closest('.prop-media');
+                    if (!media || !e.changedTouches || !e.changedTouches.length) return;
+                    const dx = e.changedTouches[0].clientX - touchStartX;
+                    const dy = e.changedTouches[0].clientY - touchStartY;
+                    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                        const arrow = media.querySelector('button.prop-arrow');
+                        const id = arrow ? arrow.getAttribute('data-id') : null;
+                        const prop = properties.find(function (p) { return p.id === id; });
+                        if (prop) {
+                            const dir = dx < 0 ? 1 : -1;
+                            const current = sliderState[id] || 0;
+                            const total = prop.rooms.length;
+                            sliderState[id] = (current + dir + total) % total;
+                            renderProperties(currentLang);
+                        }
+                    }
+                    setTimeout(function () { touchMoved = false; }, 50);
+                }, { passive: true });
+
+                propGrid.addEventListener('click', function (e) {
+                    if (touchMoved) return;
+                    const btn = e.target.closest('button.prop-arrow');
+                    if (btn) {
+                        const id = btn.getAttribute('data-id');
+                        const dir = parseInt(btn.getAttribute('data-dir'), 10);
+                        const prop = properties.find(function (p) { return p.id === id; });
+                        if (!prop) return;
+                        const current = sliderState[id] || 0;
+                        const total = prop.rooms.length;
+                        sliderState[id] = (current + dir + total) % total;
+                        renderProperties(currentLang);
+                        return;
+                    }
+                    const img = e.target.closest('.prop-slide img');
+                    if (img) {
+                        const id = img.getAttribute('data-id');
+                        if (id) openLightbox(id);
+                    }
+                });
+            }
+
+            if (lightbox) {
+                let lbStartX = 0;
+                let lbStartY = 0;
+                lightbox.addEventListener('touchstart', function (e) {
+                    if (!e.touches || e.touches.length !== 1) return;
+                    lbStartX = e.touches[0].clientX;
+                    lbStartY = e.touches[0].clientY;
+                }, { passive: true });
+
+                lightbox.addEventListener('touchend', function (e) {
+                    if (!e.changedTouches || !e.changedTouches.length) return;
+                    const dx = e.changedTouches[0].clientX - lbStartX;
+                    const dy = e.changedTouches[0].clientY - lbStartY;
+                    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                        stepLightbox(dx < 0 ? 1 : -1);
+                    }
+                }, { passive: true });
+            }
+
+            // Service-Karten: jede Karte öffnet sich einzeln
+            document.querySelectorAll('.card').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    card.classList.toggle('active');
+                });
+            });
+
+            // FAQ aufklappen
+            document.querySelectorAll('.faq-question').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    btn.parentElement.classList.toggle('active');
+                });
+            });
+
+            // Karussell (Hero)
+            const images = document.querySelectorAll('.carousel-img');
+            if (images.length > 0) {
+                let currentIndex = 0;
+                setInterval(function () {
+                    images[currentIndex].classList.remove('active');
+                    currentIndex = (currentIndex + 1) % images.length;
+                    images[currentIndex].classList.add('active');
+                }, 5000);
+            }
+
+            // Header-Effekt beim Scrollen
+            const header = document.getElementById('siteHeader');
+            function updateHeader() {
+                header.classList.toggle('scrolled', window.scrollY > 10);
+            }
+            updateHeader();
+            window.addEventListener('scroll', updateHeader, { passive: true });
+
+            // Startsprache
+            changeLanguage('de');
+        });
+
+        // Nach dem vollständigen Laden und bei Größenänderung neu ausrichten
+        window.addEventListener('load', equalizeServiceCards);
+        window.addEventListener('resize', equalizeServiceCards);
+    </script>
+</body>
+</html>
